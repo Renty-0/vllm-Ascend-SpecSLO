@@ -20,8 +20,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--batch", type=int, choices=(8, 16, 32, 64), default=64)
     parser.add_argument("--tags", nargs=3, default=("r1", "r2", "r3"))
+    parser.add_argument("--output", type=Path, help="Write a separately named frozen baseline")
     args = parser.parse_args()
-    output = ROOT / f"baseline-v021-llama70b-b{args.batch}-three-run-mean.json"
+    output = args.output or ROOT / f"baseline-v021-llama70b-b{args.batch}-three-run-mean.json"
     rows = []
     reference = None
     for tag in args.tags:

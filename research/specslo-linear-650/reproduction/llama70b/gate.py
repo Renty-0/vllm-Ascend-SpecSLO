@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -21,7 +22,10 @@ def main() -> None:
     batch = rows[0].get("batch_size") if len(rows) == 1 else None
     if batch not in (8, 16, 32, 64):
         raise ValueError(f"Unsupported or incomplete batch result: {batch!r}")
-    frozen_path = Path(__file__).with_name(f"baseline-v021-llama70b-b{batch}-three-run-mean.json")
+    frozen_path = Path(os.environ.get(
+        "SPECSLO_FROZEN_BASELINE_FILE",
+        Path(__file__).with_name(f"baseline-v021-llama70b-b{batch}-three-run-mean.json"),
+    ))
     frozen = json.loads(frozen_path.read_text())
     contract = frozen["contract"]
     errors: list[str] = []

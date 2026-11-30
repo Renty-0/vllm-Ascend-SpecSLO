@@ -1,0 +1,71 @@
+{
+  "contract": {
+    "model": "/data/shared_upload/models/Meta-Llama-3.1-70B-Instruct",
+    "tensor_parallel_size": 4,
+    "max_num_seqs": 8,
+    "request_manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+    "prompt_token_ids_sha256": "2327fc4be1069c109fda2450767b5e0e5230a64ae7c6ba74fe38ea22cc754631",
+    "output_tokens": 118528,
+    "num_prompts": 463,
+    "max_tokens": 256,
+    "online_arrivals": true,
+    "ascend_commit": "80610e4438dba05011b05f89fc45d91e96992671",
+    "vllm_commit": "ad7125a431e176d4161099480a66f0169609a690",
+    "physical_devices": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "mc2_matmul_allreduce": "0",
+    "mc2_fused": "0"
+  },
+  "runs": [
+    {
+      "tag": "r1-20261130",
+      "result_path": "/root/SpecSLO/llama-pair-20261126/baseline-results/runs/official-v021-llama70b-b8-r1-20261130/result.json",
+      "result_sha256": "df503aaac06f1ca22dcc2fdc4788db91afe4dd09cdb0cec53a07b90bcb12ab53",
+      "goodput_tokens_per_second": 31.688399533344704,
+      "raw_tokens_per_second": 149.7115202442714,
+      "attained_requests": 98,
+      "attained_by_class": {
+        "tight": 0,
+        "normal": 2,
+        "loose": 96
+      }
+    },
+    {
+      "tag": "r2-20261130",
+      "result_path": "/root/SpecSLO/llama-pair-20261126/baseline-results/runs/official-v021-llama70b-b8-r2-20261130/result.json",
+      "result_sha256": "f9061375b08829aac1413f3a69333c9375eb016dfc0cba7f2e9e6bc96f8ae633",
+      "goodput_tokens_per_second": 31.672836808140662,
+      "raw_tokens_per_second": 149.63799430784823,
+      "attained_requests": 98,
+      "attained_by_class": {
+        "tight": 0,
+        "normal": 2,
+        "loose": 96
+      }
+    },
+    {
+      "tag": "r3-20261130",
+      "result_path": "/root/SpecSLO/llama-pair-20261126/baseline-results/runs/official-v021-llama70b-b8-r3-20261130/result.json",
+      "result_sha256": "6a5354a859420c0779d14a7bd8dd8c2aa1ca2631c1a9d7d0e9acb220a6fc8b73",
+      "goodput_tokens_per_second": 31.720905304856533,
+      "raw_tokens_per_second": 149.8650934300875,
+      "attained_requests": 98,
+      "attained_by_class": {
+        "tight": 0,
+        "normal": 2,
+        "loose": 96
+      }
+    }
+  ],
+  "aggregation": "arithmetic mean of the three prespecified independent runs",
+  "baseline_goodput_mean_tokens_per_second": 31.6940472154473,
+  "baseline_goodput_population_std_tokens_per_second": 0.02002610511274235,
+  "baseline_goodput_min_tokens_per_second": 31.672836808140662,
+  "baseline_goodput_max_tokens_per_second": 31.720905304856533,
+  "baseline_raw_mean_tokens_per_second": 149.7382026607357,
+  "specslo_1_5x_goodput_threshold_tokens_per_second": 47.54107082317095
+}

@@ -557,6 +557,7 @@ if [[ $validate_only == 0 ]]; then
   printf 'draft_model=%s\ntarget_model=%s\nhccl_connect_timeout=%s\n' \
     "$draft_model" "$target_model" "${HCCL_CONNECT_TIMEOUT:-default}"
   printf 'prompt_tokenizer_model=%s\n' "${SPECSLO_PROMPT_TOKENIZER_MODEL:-draft}"
+  printf 'worker_timeout_seconds=%s\n' "${SPECSLO_WORKER_TIMEOUT_SECONDS:-1800}"
   } > "$run_dir/contract.env"
 
   timeout "${SPECSLO_RUN_TIMEOUT_SECONDS:-7200}" "$python" -u examples/run_with_vllm_ascend_extension.py \
@@ -585,7 +586,7 @@ if [[ $validate_only == 0 ]]; then
   --spec-rhythm-max-target-batch "$target_max_batch" "${mc2_args[@]}" \
   --warmup-runs 1 --graph-qualification-max-runs 8 \
   "${profile_args[@]}" \
-  --worker-timeout-seconds 1800 --output-json "$run_dir/result.json.tmp" \
+  --worker-timeout-seconds "${SPECSLO_WORKER_TIMEOUT_SECONDS:-1800}" --output-json "$run_dir/result.json.tmp" \
     > "$run_dir/run.log" 2>&1
   mv "$run_dir/result.json.tmp" "$run_dir/result.json"
 fi

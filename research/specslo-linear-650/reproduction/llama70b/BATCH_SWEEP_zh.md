@@ -1,6 +1,6 @@
 # Llama 70B / 1B 的 b32、b16、b8 对照
 
-按 b32 → b16 → b8 的顺序测试：每档先将官方 vLLM Ascend v0.21.0 的 Llama 3.1 70B TP4、MC2 OFF、自回归 baseline 独立测三轮，Goodput 取三轮算术平均并冻结 1.5× 门槛，然后测试 Llama 3.2 1B TP1 draft + 70B TP3 target 的 SpecSLO。SpecSLO 保持双 batch、rolling eager。**2026-11-30 已在当前可见物理 NPU 0、1、3、7 上完成并冻结 b32、b16 各三轮；两档的 SpecSLO 首轮都超过 1.5×，b8 baseline 正在测试。**
+按 b32 → b16 → b8 的顺序测试：每档先将官方 vLLM Ascend v0.21.0 的 Llama 3.1 70B TP4、MC2 OFF、自回归 baseline 独立测三轮，Goodput 取三轮算术平均并冻结 1.5× 门槛，然后测试 Llama 3.2 1B TP1 draft + 70B TP3 target 的 SpecSLO。SpecSLO 保持双 batch、rolling eager。**2026-11-30 已在物理 NPU 0、1、3、7 上完成并冻结 b32、b16、b8 各三轮；三档 SpecSLO 均有超过 1.5× 的单轮有效结果，最终独立复测进行中。**
 
 b32 新三轮使用物理 NPU 0、1、3、7；历史 b64 和被中止的旧 b32 使用另一卡组，不混算。使用同一份 463 请求清单、在线到达时刻、每请求 256 输出 token、40/50/150 ms 三类阈值，以及引擎内部 paper TPOT 计时。baseline 的 `max_num_seqs`、`--batch-sizes` 和 warmup 请求数设置为对应档位；`max_num_batched_tokens=640`、图捕获尺寸集合、`gpu_memory_utilization=0.8` 和模型/软件版本与已冻结的 b64 baseline 相同。每轮都核对输入 token 的 SHA256 与 b64 baseline 一致。
 
@@ -26,7 +26,7 @@ python freeze_baseline.py --batch <32|16|8> --tags <三轮标签>
 | ---: | --- | ---: | ---: | ---: | --- |
 | 32 | 83.25 / 82.98 / 82.58 | **82.934** | **124.401** | **245.620（2.962×）** | 首轮达标 |
 | 16 | 49.876 / 49.821 / 49.869 | **49.855** | **74.783** | **77.189（1.548×）** | 首轮达标 |
-| 8 | 测量中 | 未冻结 | 未设定 | 未测 | 进行中 |
+| 8 | 31.688 / 31.673 / 31.721 | **31.694** | **47.541** | **109.323（3.449×）** | 关闭 target-only fallback 后达标，待复测 |
 
 Llama b64 的完整方法和已验证结果见 [REPRODUCE_zh.md](REPRODUCE_zh.md)。
 
@@ -41,3 +41,15 @@ b32 第二轮首次尝试 `...-b32-r2-20261126/` 因共享编译缓存导致图�
 同卡组 b16 baseline 三轮标签同样为 `r1-20261130`、`r2-20261130`、`r3-20261130`，Goodput **49.8763136 / 49.8206527 / 49.8685713 token/s**，Raw **240.5493043 / 240.2808565 / 240.5119637 token/s**。每轮均为 96/463 达标（tight 0/271、normal 0/96、loose 96/96），缺失计时为 0。`baseline-v021-llama70b-b16-three-run-mean.json` 冻结均值 **49.85517923078306**、总体标准差 **0.024617671168182403** 和 1.5× 门槛 **74.78276884617459 token/s**；三轮的输入 token SHA256 与 b32 相同。
 
 双 batch SpecSLO b16 首轮 `batch-sweep-results/runs/candidate-off-llama70b-b16-r1-20261130/result.json` 沿用 γ=4、B=128、target 单轮上限 16，将 tight/normal 活跃上限各设为 4。Raw **124.9604**、Goodput **77.1894 token/s**，相对冻结基线为 **1.5483×**；达标 **286/463**（tight **99/271**、normal **95/96**、loose **92/96**）。完整输出 118528 token，缺失计时 0，三次图资格回放达到固定点，门禁 `pass`。结果 SHA256 `736e61d91939a5bbbb1af45794b239dd140cc534dda95f746eb6d4857c9e4cf3`。仅一轮有效候选，达标余量较小，后续应复测稳定性。
+
+同卡组 b8 baseline 三轮标签为 `r1-20261130`、`r2-20261130`、`r3-20261130`，Goodput **31.6883995 / 31.6728368 / 31.7209053 token/s**，Raw **149.7115202 / 149.6379943 / 149.8650934 token/s**。每轮均为 98/463 达标（tight 0/271、normal 2/96、loose 96/96），缺失计时为 0。`baseline-v021-llama70b-b8-three-run-mean.json` 冻结均值 **31.6940472154473**、总体标准差 **0.02002610511274235** 和 1.5× 门槛 **47.54107082317095 token/s**；三轮的输入 token SHA256 与 b32、b16 相同。
+
+b8 SpecSLO 首次尝试 `candidate-off-llama70b-b8-r1-20261130` 在图准备期间触发原先固定的 1800 秒 worker 回复超时，四个 rank 尚未返回，没有 `result.json`，故不能计入性能比较。`body_candidate.sh` 已允许用 `SPECSLO_WORKER_TIMEOUT_SECONDS` 调整该等待上限；b8 复测将它设为 7200 秒，外层运行上限为 14400 秒。此改动只影响等待超时，不改变计时口径或算法参数。
+
+小 batch 的下一项候选是关闭活跃请求数不超过 4 时的 target-only fallback。已完成结果中，b16 的 `request_verification_rounds` 有 165 个 tight 请求为 0，worker 记录 `spec_rhythm_target_fallback_rows=42812`；b32 同项只有 562。这个计数提示 b16 有大量请求在目标模型上直接逐 token 生成，但尚不能单凭它认定关闭 fallback 会提高 Goodput。`run.sh` 已允许覆盖 `SPECSLO_TARGET_FALLBACK_MAX_BATCH`，后续以完整 b8 结果验证。
+
+b8 第二次尝试 `candidate-off-llama70b-b8-r2-20261130-timeout7200/result.json` 完成严格资格回放三轮和正式 463 请求，门禁 `pass`，完整输出 118528 token，缺失计时 0，固定点为真。Raw **55.7989649**、Goodput **11.5695478 token/s**，仅为三轮基线均值的 **0.3650×**；达标 tight **0/271**、normal **0/96**、loose **96/96**。其 target-only fallback 为 **93989 行**，占输出 token 数的约 **79.3%**；全部 tight、normal 请求的 `request_verification_rounds` 均为 0，平均 TPOT 分别约 **53.36/53.46 ms**。因此该配置让最需要加速的两类请求没有进入投机验证。
+
+第三次尝试 `candidate-off-llama70b-b8-r3-20261130-no-fallback/result.json` 只将 `SPECSLO_TARGET_FALLBACK_MAX_BATCH` 从 4 改为 0，其余正式算法参数不变。Raw 和 Goodput 均为 **109.3228525 token/s**，相对已冻结 b8 baseline 为 **3.4493×**；tight **271/271**、normal **96/96**、loose **96/96**，全部 **463/463** 达标。三类平均 TPOT 为 **23.52 / 27.66 / 73.82 ms**，target-only fallback 行数为 **0**，投机接受率为 **0.5719**。完整输出 118528 token，缺失计时 0，图资格三次回放达到固定点，机制门禁 `pass`。结果 SHA256 为 `9b29a94ffab770b19329a2a9b1b73829abfdbdb532554afcfa510e20cd717e71`。这是首个有效的关闭 fallback 结果，仍需独立复测。
+
+最终复测将对 b64、b32、b16、b8 各自重新测三轮官方 baseline，并用 `freeze_baseline.py --output <独立文件名>` 保存新的均值，不覆盖上述历史冻结文件。随后每档重测一次 SpecSLO，设置 `SPECSLO_FROZEN_BASELINE_FILE` 指向同档的新冻结文件；`final_compare.py` 再核对三轮原始结果哈希、卡组、输入、输出、机制门禁和 Goodput 是否达到 1.5×。旧 b64 记录使用物理卡 `1,2,3,4`，最终复测会统一改为当前卡组 `0,1,3,7`，因此 b64 的旧均值不直接用作新卡组门槛。
