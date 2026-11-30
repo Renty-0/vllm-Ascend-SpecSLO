@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "mode": "auto",
+  "errors": [],
+  "result": "/root/SpecSLO/llama-pair-20261126/final-candidate-results/runs/candidate-off-llama70b-b16-final-r1-20261130-no-fallback/result.json",
+  "result_sha256": "2420444f0bfb097ec4dacd4426288f6d3b0018579d79b17e82fc7729f7681c53",
+  "frozen_baseline": "/root/SpecSLO/llama-pair-20261126/baseline-v021-llama70b-b16-final-20261130-three-run-mean.json",
+  "frozen_baseline_sha256": "598b56c18208838b49d41f10d8314bff1722d9ea9fbe9836ade95844779290aa",
+  "frozen_baseline_goodput": 49.99409787047735,
+  "goodput_ratio_to_frozen_baseline": 3.642678854802347,
+  "required_goodput_1_5x": 74.99114680571603,
+  "raw": 184.90802892824186,
+  "paper_goodput": 182.1124431777069,
+  "attained_requests": 456,
+  "acceptance_rate": 0.5747054324705433
+}

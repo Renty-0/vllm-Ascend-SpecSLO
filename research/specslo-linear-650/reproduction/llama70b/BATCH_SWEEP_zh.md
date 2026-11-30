@@ -1,6 +1,25 @@
-# Llama 70B / 1B 的 b32、b16、b8 对照
+# Llama 70B / 1B 的 b64、b32、b16、b8 对照
 
-按 b32 → b16 → b8 的顺序测试：每档先将官方 vLLM Ascend v0.21.0 的 Llama 3.1 70B TP4、MC2 OFF、自回归 baseline 独立测三轮，Goodput 取三轮算术平均并冻结 1.5× 门槛，然后测试 Llama 3.2 1B TP1 draft + 70B TP3 target 的 SpecSLO。SpecSLO 保持双 batch、rolling eager。**2026-11-30 已在物理 NPU 0、1、3、7 上完成并冻结 b32、b16、b8 各三轮；三档 SpecSLO 均有超过 1.5× 的单轮有效结果，最终独立复测进行中。**
+每档先将官方 vLLM Ascend v0.21.0 的 Llama 3.1 70B TP4、MC2 OFF、自回归 baseline 独立测三轮，Goodput 取三轮算术平均并冻结 1.5× 门槛，然后测试 Llama 3.2 1B TP1 draft + 70B TP3 target 的 SpecSLO。SpecSLO 保持双 batch、rolling eager。**2026-11-30 已在同一物理 NPU 0、1、3、7 上完成四档 baseline 各三轮及 SpecSLO 各一轮最终独立复测；b64、b32、b16、b8 均超过本档 1.5× 门槛。**
+
+## 最终独立复测（2026-11-30）
+
+四档 baseline 与候选使用同一份 463 请求清单和输入 token、在线到达时刻、每请求 256 输出 token、40/50/150 ms TPOT 约束、引擎内部 paper 计时，以及物理 NPU 0、1、3、7。下表门槛在运行候选前由各档三轮官方 baseline 算术均值冻结。候选均检查完整 118528 输出 token、零缺失计时、图资格固定点和正式阶段零图 shape/capacity 回退；`final_compare.py` 还核对三个 baseline 原始结果的 SHA256、卡组、请求和输入。
+
+官方 baseline 四档的启动日志均显示图捕获完成以及 ACL Graph replay，结果文件记录 `enforce_eager=false` 和覆盖相应 batch 的捕获尺寸。官方原始 harness 没有逐迭代图回退计数器，因此这些日志不能单独证明 baseline 正式阶段绝对零回退；上文的零图回退计数是指 SpecSLO 候选。`target-only fallback` 是请求改走 target 直接生成的策略，不属于图执行回退。
+
+| batch 上限 | 官方 baseline 三轮 Goodput | 均值 | 1.5× 门槛 | SpecSLO Goodput / Raw | 提升 | 达标 tight / normal / loose | 状态 |
+| ---: | --- | ---: | ---: | ---: | ---: | --- | --- |
+| 64 | 122.027 / 121.868 / 122.142 | **122.012** | **183.018** | **226.253 / 293.431** | **1.854×** | 235 / 82 / 40 | 门禁通过 |
+| 32 | 83.207 / 82.972 / 83.123 | **83.101** | **124.651** | **245.710 / 292.452** | **2.957×** | 232 / 83 / 74 | 门禁通过 |
+| 16 | 50.019 / 49.950 / 50.014 | **49.994** | **74.991** | **182.112 / 184.908** | **3.643×** | 268 / 95 / 93 | 门禁通过；关闭 target-only 回退 |
+| 8 | 31.610 / 31.588 / 31.670 | **31.622** | **47.434** | **109.487 / 109.487** | **3.462×** | 271 / 96 / 96 | 门禁通过；关闭 target-only 回退 |
+
+四份新冻结文件也随分支保存在本目录，原始三轮结果仍位于本机 `/root/SpecSLO/llama-pair-20261126/baseline-results/runs/`；正式候选结果位于同目录 `final-candidate-results/runs/`。各档自动对照和机制门禁报告保存在本目录的 `final-retest-20261130/`。同机复测单档候选时，从仓库根目录执行 `bash research/specslo-linear-650/reproduction/llama70b/run_final_candidate.sh <64|32|16|8> <唯一标签>`。脚本在占用 NPU 前核验该档三轮原始 baseline 结果的 SHA256，然后选用该档冻结门槛、同一物理卡组及配置，并生成 `final-compare.json`；运行前须备齐本页所述模型、原始 baseline 结果和运行时环境。b16、b8 将 target-only 回退阈值设为 0；这指请求选择直接在 target 逐 token 生成的策略，与图执行回退不同。四档测得图 shape/capacity 回退均为 0；b16、b8 的 target-only 回退行也为 0。
+
+## 历史探索记录
+
+以下记录使用较早的冻结基线或配置，不与上表的新冻结门槛混算。
 
 b32 新三轮使用物理 NPU 0、1、3、7；历史 b64 和被中止的旧 b32 使用另一卡组，不混算。使用同一份 463 请求清单、在线到达时刻、每请求 256 输出 token、40/50/150 ms 三类阈值，以及引擎内部 paper TPOT 计时。baseline 的 `max_num_seqs`、`--batch-sizes` 和 warmup 请求数设置为对应档位；`max_num_batched_tokens=640`、图捕获尺寸集合、`gpu_memory_utilization=0.8` 和模型/软件版本与已冻结的 b64 baseline 相同。每轮都核对输入 token 的 SHA256 与 b64 baseline 一致。
 
@@ -52,4 +71,4 @@ b8 第二次尝试 `candidate-off-llama70b-b8-r2-20261130-timeout7200/result.jso
 
 第三次尝试 `candidate-off-llama70b-b8-r3-20261130-no-fallback/result.json` 只将 `SPECSLO_TARGET_FALLBACK_MAX_BATCH` 从 4 改为 0，其余正式算法参数不变。Raw 和 Goodput 均为 **109.3228525 token/s**，相对已冻结 b8 baseline 为 **3.4493×**；tight **271/271**、normal **96/96**、loose **96/96**，全部 **463/463** 达标。三类平均 TPOT 为 **23.52 / 27.66 / 73.82 ms**，target-only fallback 行数为 **0**，投机接受率为 **0.5719**。完整输出 118528 token，缺失计时 0，图资格三次回放达到固定点，机制门禁 `pass`。结果 SHA256 为 `9b29a94ffab770b19329a2a9b1b73829abfdbdb532554afcfa510e20cd717e71`。这是首个有效的关闭 fallback 结果，仍需独立复测。
 
-最终复测将对 b64、b32、b16、b8 各自重新测三轮官方 baseline，并用 `freeze_baseline.py --output <独立文件名>` 保存新的均值，不覆盖上述历史冻结文件。随后每档重测一次 SpecSLO，设置 `SPECSLO_FROZEN_BASELINE_FILE` 指向同档的新冻结文件；`final_compare.py` 再核对三轮原始结果哈希、卡组、输入、输出、机制门禁和 Goodput 是否达到 1.5×。旧 b64 记录使用物理卡 `1,2,3,4`，最终复测会统一改为当前卡组 `0,1,3,7`，因此 b64 的旧均值不直接用作新卡组门槛。
+上述最终复测计划现已完成，结果和新冻结门槛见本页顶部。旧 b64 记录使用物理卡 `1,2,3,4`；最终四档统一使用 `0,1,3,7`，旧 b64 均值没有混入新卡组门槛。

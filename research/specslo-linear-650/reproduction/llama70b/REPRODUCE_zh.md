@@ -1,8 +1,10 @@
 # Llama 70B / 1B 的 SpecSLO 1+3 复现记录（`llama-b64-vchain`）
 
-**已验证 b64 和 b32 两档。** b64 官方 vLLM Ascend v0.21.0 baseline 三轮 Goodput 均值为 **122.58 token/s**；同输入的 SpecSLO 双 batch 候选两轮为 **230.42、225.01 token/s**，均值 **227.71 token/s（1.858×）**，两轮实际活跃峰值均为 64。b32 在另一组物理 NPU `0,1,3,7` 上重新测了三轮官方 baseline，均值 **82.934 token/s**；同卡组 SpecSLO 首轮为 **245.620 token/s（2.962×）**，实际活跃峰值 32。不同卡组的 b32 与 b64 数值不能当成单因素 batch 对照。b16 baseline 正在测量，b8 尚未重启。详情见 [BATCH_SWEEP_zh.md](BATCH_SWEEP_zh.md)。
+**当前同卡组最终复测：b64、b32、b16、b8 均通过各自三轮官方 baseline 均值的 1.5×。** 四档均用物理 NPU `0,1,3,7`、相同请求与输入、引擎内部 paper TPOT。各档 SpecSLO Goodput 依次为 **226.253 / 245.710 / 182.112 / 109.487 token/s**，相对各档新冻结 baseline 分别为 **1.854× / 2.957× / 3.643× / 3.462×**。四档输出完整、零缺失计时、图资格达到固定点，正式阶段图 shape/capacity 回退均为 0。完整合同、逐档门槛和门禁结果见 [BATCH_SWEEP_zh.md](BATCH_SWEEP_zh.md)。
 
-当前发布候选为 b64、**双 batch rolling eager（`auto`）**、固定 γ=4、target 单轮上限 16、tight/normal 各最多 8 个活跃请求、KV 640 页且入场保护线 639 页。该目录的 [`run_candidate.sh`](run_candidate.sh) 固定这些参数，`gate.py` 使用同目录冻结的三轮官方 baseline 均值与输入合同审计结果。确认物理 NPU `1,2,3,4` 空闲后，从仓库根目录以新标签运行：
+同机复测当前配置的入口为 [`run_final_candidate.sh`](run_final_candidate.sh)。例如从仓库根目录运行 `bash research/specslo-linear-650/reproduction/llama70b/run_final_candidate.sh 16 llama70b-b16-new-tag`；脚本先核验冻结 baseline 的三轮原始结果哈希，再运行对应档位的 SpecSLO 并写出 `final-compare.json`。b16、b8 的启动脚本均关闭 target-only 回退。此处的回退是逐请求解码策略，与图执行回退计数不同；四档图回退计数均为 0。
+
+下文保留早期物理 NPU `1,2,3,4` 上的 b64 探索记录及复现命令，其 baseline 均值 **122.58 token/s** 不能用于当前同卡组最终复测。早期 b64 候选为**双 batch rolling eager（`auto`）**、固定 γ=4、target 单轮上限 16、tight/normal 各最多 8 个活跃请求、KV 640 页且入场保护线 639 页。该目录的 [`run_candidate.sh`](run_candidate.sh) 固定这些参数；正式重测时可用 `SPECSLO_VISIBLE_DEVICES=0,1,3,7` 和 `SPECSLO_FROZEN_BASELINE_FILE` 指向对应新冻结文件。以下旧命令仅重现早期卡组记录：
 
 ```bash
 SPECSLO_RESULT_ROOT=/root/SpecSLO/llama-pair-20261126/matched-results \
