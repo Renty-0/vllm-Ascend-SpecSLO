@@ -2,7 +2,7 @@
 
 本分支的 Llama 70B / 1B b64 结果、运行脚本和当前暂停状态见 [Llama 专用复现记录](reproduction/llama70b/REPRODUCE_zh.md)。它保留了原有 Qwen3-32B 线性候选，其逐步复现说明见 [Qwen 复现记录](REPRODUCE_zh.md)。两份文档分别记录非 Git 资产的 SHA、设备映射、运行命令及结果审计。
 
-Llama 3.2 1B TP1 draft + Llama 3.1 70B TP3 target 使用双 batch、固定 γ=4、全局活跃上限与实测峰值均为 64；同配置两轮 Goodput 为 **230.42 / 225.01 token/s**，相对官方 vLLM Ascend v0.21.0 TP4 三轮均值 **122.58 token/s** 为 **1.858×**。b32 仅完成一轮官方基线，b16/b8 尚未测量，不设这些档位的达标结论。
+Llama 3.2 1B TP1 draft + Llama 3.1 70B TP3 target 的 b64 双 batch、固定 γ=4 同配置两轮 Goodput 为 **230.42 / 225.01 token/s**，相对官方 vLLM Ascend v0.21.0 TP4 三轮均值 **122.58 token/s** 为 **1.858×**，实际活跃峰值均为 64。b32 在另一卡组上重新测得 baseline 三轮均值 **82.934 token/s**，同卡组 SpecSLO 首轮 **245.620 token/s（2.962×）**、实际峰值 32。b16/b8 尚无冻结门槛或达标结论。
 
 以下为继承的 Qwen3-32B 候选记录。
 

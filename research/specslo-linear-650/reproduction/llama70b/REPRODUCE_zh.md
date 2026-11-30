@@ -1,6 +1,6 @@
 # Llama 70B / 1B 的 SpecSLO 1+3 复现记录（`llama-b64-vchain`）
 
-**当前有效结论仅针对 b64。** 官方 vLLM Ascend v0.21.0 baseline 三轮 Goodput 均值为 **122.58 token/s**；同输入的 SpecSLO 双 batch 候选两轮为 **230.42、225.01 token/s**，均值 **227.71 token/s（1.858×）**，两轮实际活跃峰值均为 64。b32 仅完成一轮官方 baseline（Goodput 83.62 token/s）；第二轮按用户要求中止，b16/b8 未启动，故这些档位没有冻结基线和 1.5× 结论。详情见 [BATCH_SWEEP_zh.md](BATCH_SWEEP_zh.md)。
+**已验证 b64 和 b32 两档。** b64 官方 vLLM Ascend v0.21.0 baseline 三轮 Goodput 均值为 **122.58 token/s**；同输入的 SpecSLO 双 batch 候选两轮为 **230.42、225.01 token/s**，均值 **227.71 token/s（1.858×）**，两轮实际活跃峰值均为 64。b32 在另一组物理 NPU `0,1,3,7` 上重新测了三轮官方 baseline，均值 **82.934 token/s**；同卡组 SpecSLO 首轮为 **245.620 token/s（2.962×）**，实际活跃峰值 32。不同卡组的 b32 与 b64 数值不能当成单因素 batch 对照。b16 baseline 正在测量，b8 尚未重启。详情见 [BATCH_SWEEP_zh.md](BATCH_SWEEP_zh.md)。
 
 当前发布候选为 b64、**双 batch rolling eager（`auto`）**、固定 γ=4、target 单轮上限 16、tight/normal 各最多 8 个活跃请求、KV 640 页且入场保护线 639 页。该目录的 [`run_candidate.sh`](run_candidate.sh) 固定这些参数，`gate.py` 使用同目录冻结的三轮官方 baseline 均值与输入合同审计结果。确认物理 NPU `1,2,3,4` 空闲后，从仓库根目录以新标签运行：
 
@@ -9,7 +9,7 @@ SPECSLO_RESULT_ROOT=/root/SpecSLO/llama-pair-20261126/matched-results \
 bash research/specslo-linear-650/reproduction/llama70b/run_candidate.sh llama70b-b64-repro-new
 ```
 
-自动门禁通过后，再运行 `python research/specslo-linear-650/reproduction/llama70b/audit_active_peak.py <result.json> --output <active-peak-audit.json>` 独立核对实际峰值。原始大型 `result.json` 留在本机的各运行目录，未加入 Git；下文保留其路径和 SHA256。历史命令中的 `/root/SpecSLO/llama-pair-20261126/gate_llama.py` 与此目录的 `gate.py` 检查同一冻结合同，后者已对 r21/r22 的原始结果重审通过。**以下按时间排列的实验记录保留了当时的“下一轮”计划；这些不是当前运行队列，现已按用户要求暂停测试。**
+自动门禁通过后，再运行 `python research/specslo-linear-650/reproduction/llama70b/audit_active_peak.py <result.json> --output <active-peak-audit.json>` 独立核对实际峰值。原始大型 `result.json` 留在本机的各运行目录，未加入 Git；下文保留其路径和 SHA256。历史命令中的 `/root/SpecSLO/llama-pair-20261126/gate_llama.py` 与此目录的 `gate.py` 检查同一冻结合同，后者已对 r21/r22 和 b32 首轮原始结果重审通过。**以下按时间排列的实验记录保留了当时的“下一轮”计划；当前进度以上文和批量对照记录为准。**
 
 复现依赖本机 CANN 9.0、Python 3.11、torch/torch-npu 2.10.0 和仓库上层 [通用复现说明](../../REPRODUCE_zh.md) 的扩展构建与环境脚本。`run_candidate.sh` 调用仓库内的 `run.sh`、`body_candidate.sh` 和源码；模型、请求清单、编译产物和 CANN 不随 Git 分支分发。使用不同设备或软件版本时应记录实际差异，不能把数值偏差直接解释为代码回归。
 

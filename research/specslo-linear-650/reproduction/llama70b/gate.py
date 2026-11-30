@@ -1,4 +1,4 @@
-"""Check a Llama 1B TP1 + 70B TP3 b64 run against the frozen TP4 baseline."""
+"""Check a Llama 1B TP1 + 70B TP3 run against its frozen TP4 baseline."""
 
 import hashlib
 import json
@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 
-FROZEN = Path(__file__).with_name("baseline-v021-llama70b-b64-three-run-mean.json")
 DRAFT = "/data/shared_upload/models/Llama-3.2-1B-Instruct"
 
 
@@ -18,7 +17,12 @@ def main() -> None:
     mode = sys.argv[2]
     report_path = Path(sys.argv[3])
     document = json.loads(result_path.read_text())
-    frozen = json.loads(FROZEN.read_text())
+    rows = document.get("results", [])
+    batch = rows[0].get("batch_size") if len(rows) == 1 else None
+    if batch not in (8, 16, 32, 64):
+        raise ValueError(f"Unsupported or incomplete batch result: {batch!r}")
+    frozen_path = Path(__file__).with_name(f"baseline-v021-llama70b-b{batch}-three-run-mean.json")
+    frozen = json.loads(frozen_path.read_text())
     contract = frozen["contract"]
     errors: list[str] = []
 
@@ -40,11 +44,10 @@ def main() -> None:
         document.get("request_manifest_sha256") == contract["request_manifest_sha256"],
         "Request manifest changed",
     )
-    rows = document.get("results", [])
     require(len(rows) == 1, "Expected one complete measurement")
     result = rows[0] if len(rows) == 1 else {}
     paper = result.get("slo", {}).get("paper", {})
-    require(result.get("batch_size") == contract["max_num_seqs"] == 64, "Batch differs")
+    require(result.get("batch_size") == contract["max_num_seqs"] == batch, "Batch differs")
     require(result.get("num_prompts") == contract["num_prompts"] == 463, "Request count differs")
     require(result.get("output_tokens") == contract["output_tokens"] == 118528, "Output work differs")
     require(result.get("request_output_token_limits") == [256] * 463, "Output limits differ")
@@ -90,8 +93,8 @@ def main() -> None:
         "errors": errors,
         "result": str(result_path),
         "result_sha256": hashlib.sha256(result_path.read_bytes()).hexdigest(),
-        "frozen_baseline": str(FROZEN),
-        "frozen_baseline_sha256": hashlib.sha256(FROZEN.read_bytes()).hexdigest(),
+        "frozen_baseline": str(frozen_path),
+        "frozen_baseline_sha256": hashlib.sha256(frozen_path.read_bytes()).hexdigest(),
         "frozen_baseline_goodput": baseline_goodput,
         "goodput_ratio_to_frozen_baseline": goodput / baseline_goodput if goodput is not None else None,
         "required_goodput_1_5x": frozen["specslo_1_5x_goodput_threshold_tokens_per_second"],
