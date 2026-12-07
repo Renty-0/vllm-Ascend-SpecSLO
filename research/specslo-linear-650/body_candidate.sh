@@ -15,7 +15,7 @@ case "$ablation_mode" in
 esac
 repo=${SPECSLO_REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}
 python=/root/miniconda3/envs/vllm-hust-dev/bin/python
-manifest=/root/data/specslo-baselines/nano-pearl-ascend-v1/runtime/manifest.jsonl
+manifest=${SPECSLO_REQUEST_MANIFEST:-/root/data/specslo-baselines/nano-pearl-ascend-v1/runtime/manifest.jsonl}
 draft_model=${SPECSLO_DRAFT_MODEL:-/root/data/shared-models/Qwen3-0.6B}
 target_model=${SPECSLO_TARGET_MODEL:-/root/data/shared-models/Qwen3-32B}
 result_root=${SPECSLO_RESULT_ROOT:-/root/data/nano-pearl-benchmark-results/20260927-specslo-v134-large-m-online-coalesce1}
@@ -127,7 +127,7 @@ case "$target_max_batch" in
   8)
     mixed_target_verify_capacities=8
     ;;
-  16)
+  12|16)
     mixed_target_verify_capacities=8,16
     ;;
   32|36|40|48|64)
@@ -137,7 +137,7 @@ case "$target_max_batch" in
     mixed_target_verify_capacities=8,16,24,32
     ;;
   *)
-    echo "SPECSLO_MAX_TARGET_BATCH must be 8, 16, 32, 36, 40, 48, or 64" >&2
+    echo "SPECSLO_MAX_TARGET_BATCH must be 8, 12, 16, 32, 36, 40, 48, or 64" >&2
     exit 2
     ;;
 esac
@@ -448,7 +448,7 @@ export VLLM_ASCEND_SPECRHYTHM_NORMAL_ACTIVE_CAP=$normal_active_cap
 export VLLM_ASCEND_SPECRHYTHM_TIGHT_ACTIVE_CAP=$tight_active_cap
 export VLLM_ASCEND_SPECRHYTHM_NORMAL_ACTIVE_HARD_CAP=$normal_active_hard_cap
 export VLLM_ASCEND_SPECRHYTHM_EAGER_CLASS_FLOOR_BIAS=$eager_class_floor_bias
-export VLLM_ASCEND_SPECRHYTHM_LOOSE_ACTIVE_CAP=0
+export VLLM_ASCEND_SPECRHYTHM_LOOSE_ACTIVE_CAP="${SPECSLO_LOOSE_ACTIVE_CAP:-0}"
 export VLLM_ASCEND_SPECRHYTHM_PREEMPT_LOOSE_FOR_TIGHT=0
 export VLLM_ASCEND_SPECRHYTHM_TIGHT_TARGET_BURST=$tight_target_burst
 export VLLM_ASCEND_SPECRHYTHM_TIGHT_HOME_FRACTION=$tight_home_fraction

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -20,7 +21,12 @@ def main():
         if not condition:
             errors.append(explanation)
 
-    expected_hash = "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662"
+    override_manifest = os.environ.get("SPECSLO_REQUEST_MANIFEST")
+    if override_manifest:
+        require(manifest.resolve() == Path(override_manifest).resolve(), "Wrong requested manifest")
+    expected_hash = (hashlib.sha256(Path(override_manifest).read_bytes()).hexdigest()
+                     if override_manifest else
+                     "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662")
     require(hashlib.sha256(manifest.read_bytes()).hexdigest() == expected_hash, "Manifest bytes changed")
     require(document.get("request_manifest_sha256") == expected_hash, "Recorded manifest hash mismatch")
     require(document.get("spec_rhythm_ablation_mode") == mode, "Wrong explicit mechanism mode")

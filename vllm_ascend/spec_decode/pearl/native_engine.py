@@ -9156,6 +9156,9 @@ class NativePearlEngine:
         loose_admission_normal_gate = int(os.environ.get("SPECSLO_LOOSE_ADMISSION_NORMAL_GATE", "-1"))
         if loose_admission_normal_gate < -1 or loose_admission_normal_gate > initial_batch_size:
             raise ValueError("SPECSLO_LOOSE_ADMISSION_NORMAL_GATE must be -1 or within the active batch capacity.")
+        loose_admission_ignore_ready_pending = os.environ.get(
+            "SPECSLO_LOOSE_ADMISSION_IGNORE_READY_PENDING", "0"
+        ) == "1"
         admission_kv_guard_pages = int(os.environ.get("SPECSLO_ADMISSION_KV_GUARD_PAGES", "0"))
         if admission_kv_guard_pages < 0:
             raise ValueError("SPECSLO_ADMISSION_KV_GUARD_PAGES must be non-negative.")
@@ -9797,14 +9800,20 @@ class NativePearlEngine:
                 if (
                     loose_admission_tight_gate >= 0
                     and slo_counter_class(index) == "loose"
-                    and (active_tight_count > loose_admission_tight_gate or ready_tight_pending)
+                    and (
+                        active_tight_count > loose_admission_tight_gate
+                        or (ready_tight_pending and not loose_admission_ignore_ready_pending)
+                    )
                 ):
                     counters["spec_rhythm_loose_admission_deferred"] += 1
                     continue
                 if (
                     loose_admission_normal_gate >= 0
                     and slo_counter_class(index) == "loose"
-                    and (active_normal_count > loose_admission_normal_gate or ready_normal_pending)
+                    and (
+                        active_normal_count > loose_admission_normal_gate
+                        or (ready_normal_pending and not loose_admission_ignore_ready_pending)
+                    )
                 ):
                     counters["spec_rhythm_loose_admission_normal_deferred"] += 1
                     continue
@@ -9893,6 +9902,12 @@ class NativePearlEngine:
                 if active_class_counts is not None:
                     assert request_class is not None
                     active_class_counts[request_class] += 1
+                if loose_admission_ignore_ready_pending:
+                    admitted_class = slo_counter_class(index)
+                    if admitted_class == "tight":
+                        active_tight_count += 1
+                    elif admitted_class == "normal" and loose_admission_normal_gate >= 0:
+                        active_normal_count += 1
                 packed_tokens += prefill_budget_tokens
                 if len(ready_indices) >= request_limit:
                     break

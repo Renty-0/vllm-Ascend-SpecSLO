@@ -1,0 +1,58 @@
+[
+  {
+    "tight_percent": 40,
+    "counts": {
+      "tight": 185,
+      "normal": 139,
+      "loose": 139
+    },
+    "sha256": "e4e8c42a8cdd3bdab648e4a889fcfe9f1a42d81dc4ff6b78c716427b2b541dcf",
+    "manifest": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/manifests/mix-tight-40.jsonl",
+    "source": "/root/data/specslo-workloads/eurosys27-rps4-seed0-author-slo40-50-150/rps4.0_mix0.6_0.2_0.2_seed0.jsonl",
+    "seed": 20261207,
+    "arrival_offsets_unchanged": true,
+    "dataset_class_mapping_preserved": true
+  },
+  {
+    "tight_percent": 50,
+    "counts": {
+      "tight": 232,
+      "normal": 115,
+      "loose": 116
+    },
+    "sha256": "ed7114348e0759ffab081326cef099fa2eecd9a01043879c607bdfb202934099",
+    "manifest": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/manifests/mix-tight-50.jsonl",
+    "source": "/root/data/specslo-workloads/eurosys27-rps4-seed0-author-slo40-50-150/rps4.0_mix0.6_0.2_0.2_seed0.jsonl",
+    "seed": 20261207,
+    "arrival_offsets_unchanged": true,
+    "dataset_class_mapping_preserved": true
+  },
+  {
+    "tight_percent": 60,
+    "counts": {
+      "tight": 278,
+      "normal": 92,
+      "loose": 93
+    },
+    "sha256": "11c3c03ab943244d86058b0b816383b54e26025eb1b0b78dc4859304996aa398",
+    "manifest": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/manifests/mix-tight-60.jsonl",
+    "source": "/root/data/specslo-workloads/eurosys27-rps4-seed0-author-slo40-50-150/rps4.0_mix0.6_0.2_0.2_seed0.jsonl",
+    "seed": 20261207,
+    "arrival_offsets_unchanged": true,
+    "dataset_class_mapping_preserved": true
+  },
+  {
+    "tight_percent": 70,
+    "counts": {
+      "tight": 324,
+      "normal": 69,
+      "loose": 70
+    },
+    "sha256": "b4921cf16dc9d4e937aef7d888a7751b4a0209db030b9d0ad757a6a78fd9d3d2",
+    "manifest": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/manifests/mix-tight-70.jsonl",
+    "source": "/root/data/specslo-workloads/eurosys27-rps4-seed0-author-slo40-50-150/rps4.0_mix0.6_0.2_0.2_seed0.jsonl",
+    "seed": 20261207,
+    "arrival_offsets_unchanged": true,
+    "dataset_class_mapping_preserved": true
+  }
+]
