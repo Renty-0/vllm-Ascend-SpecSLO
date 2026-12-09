@@ -3561,12 +3561,14 @@ def test_native_model_runs_every_upstream_architecture_on_cpu(architecture):
     assert (model.layers[0].mlp.gate_up_proj.bias is not None) == (architecture == "LlamaForCausalLM")
 
 
-def test_llama3_rope_matches_vllm_frequency_scaling_and_caps_cache():
+@pytest.mark.parametrize("nested_theta", [False, True])
+@pytest.mark.parametrize("factor", [8.0, 32.0])
+def test_llama3_rope_matches_vllm_frequency_scaling_and_caps_cache(nested_theta, factor):
     from vllm.model_executor.layers.rotary_embedding import Llama3RotaryEmbedding
 
     parameters = {
         "rope_type": "llama3",
-        "factor": 8.0,
+        "factor": factor,
         "low_freq_factor": 1.0,
         "high_freq_factor": 4.0,
         "original_max_position_embeddings": 8192,
@@ -3576,7 +3578,7 @@ def test_llama3_rope_matches_vllm_frequency_scaling_and_caps_cache():
     reference.orig_max_position = 8192
     reference.low_freq_factor = 1.0
     reference.high_freq_factor = 4.0
-    reference.scaling_factor = 8.0
+    reference.scaling_factor = factor
     inverse_frequencies = _llama3_inverse_frequencies(128, 500_000.0, parameters)
     assert torch.equal(inverse_frequencies, reference._compute_inv_freq(500_000.0))
 
@@ -3597,6 +3599,10 @@ def test_llama3_rope_matches_vllm_frequency_scaling_and_caps_cache():
         tie_word_embeddings=False,
         num_hidden_layers=1,
     )
+    if nested_theta:
+        del config.rope_theta
+        del config.rope_scaling
+        config.rope_parameters = {**parameters, "rope_theta": 500_000.0}
     model = NativeQwen2ForCausalLM(config, NativeTPContext(group=None, rank=0, size=1, leader_rank=0))
     rope = model.layers[0].self_attn.rotary_emb
     assert isinstance(rope, NativeRotaryEmbedding)

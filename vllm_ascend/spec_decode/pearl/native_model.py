@@ -1441,10 +1441,13 @@ class NativeAttention(nn.Module):
             int(getattr(config, "pearl_rope_cache_max_positions", config.max_position_embeddings)),
         )
         if rope_type in ("default", "llama3"):
+            rope_theta = getattr(config, "rope_theta", None)
+            if rope_theta is None:
+                rope_theta = (rope_parameters or {}).get("rope_theta", 10_000.0)
             inverse_frequencies = (
                 _llama3_inverse_frequencies(
                     self.head_dim,
-                    getattr(config, "rope_theta", 10_000.0),
+                    rope_theta,
                     rope_parameters,
                 )
                 if rope_type == "llama3"
@@ -1453,7 +1456,7 @@ class NativeAttention(nn.Module):
             self.rotary_emb = NativeRotaryEmbedding(
                 self.head_dim,
                 rope_cache_positions,
-                getattr(config, "rope_theta", (rope_parameters or {}).get("rope_theta", 10_000.0)),
+                rope_theta,
                 use_production_rope=bool(getattr(config, "pearl_use_production_rope", False)),
                 inverse_frequencies=inverse_frequencies,
             )
