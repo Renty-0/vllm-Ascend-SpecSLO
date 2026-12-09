@@ -2,6 +2,8 @@
 
 2026-12-09 的 r35 使用生产源码提交 `d8539a81`。Llama target 与 draft 的 Llama 3 缩放路径均读取检查点的 RoPE 基数 500000。该提交之前在同一 Transformers 环境中使用默认基数 10000 的 Llama 候选撤出验收。Qwen3-32B 和 0.6B 使用默认 RoPE 路径，修复前后基数均为 1000000。
 
+占比实验固定 463 个到达时刻和每次 256 个输出 token，按各类配额从原始请求池抽取题目，池内条目不足时循环取样。按完整 prompt 去重，原始序列包含 307 道不同输入，40%、50%、60%、70% 四份清单分别包含 289、302、301、260 道。同一占比的候选与原生使用相同清单，跨占比的绝对 Goodput 也会受到输入组成变化的影响。[清单生成程序](generate_mix_manifests.py) · [种子、配额与哈希](manifests/provenance.json)
+
 ## b64，40% tight
 
 463 个请求中 tight、normal、loose 分别有 185、139、139 个，每请求生成 256 个 token。两边使用相同的到达时刻、提示和完整清单。逐请求按引擎内 paper TPOT 的 40/50/150 ms 判断达标，Goodput 为达标请求生成的 token 总数除以整轮秒数。原生基线为 vLLM-Ascend v0.21.0，target TP4。SpecSLO 为 draft TP1、target TP3，使用相同四张 910B2。
@@ -39,6 +41,15 @@ Llama 原生三轮的 loose 都有 96 个达标，tight 和 normal 均为零。Q
 
 两个 batch 的跨模型核对均确认推理源码、共享启动脚本、设备一致。[b32 核对](results/same-code-b32-original.json) · [b16 核对](results/same-code-b16-original.json)
 
+## b8，原始请求序列
+
+| 模型 | 原生三轮 Goodput | 原生均值 | SpecSLO Goodput | 倍率 | SpecSLO 达标请求 | 对照 |
+|---|---|---:|---:|---:|---:|---|
+| Llama | 31.90 / 31.54 / 31.97 | 31.80 | 125.06 | 3.932× | 463/463 | [审计](results/llama-b8-original-r35-rope-three-run-audit.json) |
+| Qwen | 271.06 / 267.74 / 270.19 | 269.66 | 289.79 | 1.075× | 463/463 | [审计](results/qwen-b8-original-r35-rope-three-run-audit.json) |
+
+Llama 的原生 Raw 三轮平均为 149.24 token/s，SpecSLO 为 125.06 token/s。原生 tight 三轮均为 0/271，SpecSLO 为 271/271。Qwen 的基线与候选均为 463/463 达标，Goodput 提升 7.47%。[b8 同代码核对](results/same-code-b8-original.json)
+
 ## 运行方式
 
 以下命令从本目录运行。宿主需要已有的 CANN 9.0、Python 3.11、原生 v0.21.0 检出、预编译 Ascend 扩展和模型文件。路径见 `run_shared_baseline.sh`、`run_llama_candidate.sh` 和 `run_qwen_candidate.sh`。实验机分配的四张物理卡为 1、2、6、7。Qwen 使用已测 MC2 配置，Llama 关闭 MC2，两侧配置分别与各自基线匹配。
@@ -74,14 +85,15 @@ SPECSLO_BATCH_SIZE=64 SPECSLO_MAX_TARGET_BATCH=32 \
 bash run_qwen_candidate.sh 60 qwen-b64-original-repro
 ```
 
-原始序列 b32、b16 使用上面的 `SPECSLO_REQUEST_MANIFEST`，原生采用相应的 batch 上限，各运行三轮。
+原始序列 b32、b16、b8 使用上面的 `SPECSLO_REQUEST_MANIFEST`，原生采用相应的 batch 上限，各运行三轮。
 
 ```bash
-for batch in 32 16; do
+for batch in 32 16 8; do
   class_cap=$((batch / 4))
+  target_cap=$((batch < 16 ? batch : 16))
   fallback_cap=4
-  if [[ $batch == 16 ]]; then fallback_cap=0; fi
-  SPECSLO_BATCH_SIZE=$batch SPECSLO_MAX_TARGET_BATCH=16 \
+  if [[ $batch -le 16 ]]; then fallback_cap=0; fi
+  SPECSLO_BATCH_SIZE=$batch SPECSLO_MAX_TARGET_BATCH=$target_cap \
   SPECSLO_TIGHT_ACTIVE_CAP=$class_cap SPECSLO_NORMAL_ACTIVE_CAP=$class_cap \
   SPECSLO_NORMAL_ACTIVE_HARD_CAP=$class_cap SPECSLO_TARGET_FALLBACK_MAX_BATCH=$fallback_cap \
   SPECSLO_LOOSE_ADMISSION_TIGHT_GATE=0 SPECSLO_LOOSE_ADMISSION_NORMAL_GATE=0 \
@@ -95,4 +107,4 @@ for batch in 32 16; do
 done
 ```
 
-对 Qwen 原始序列 b16，在 `audit_three_run_baseline.py` 中添加 `--saturated-slo-exception`，它会检查 SpecSLO 全部 463 个请求达标且 Goodput 高于冻结均值。其他三行使用 `--min-ratio 1.4`。
+对 Qwen 原始序列 b8、b16，在 `audit_three_run_baseline.py` 中添加 `--saturated-slo-exception`，它会检查 SpecSLO 全部 463 个请求达标且 Goodput 高于冻结均值。其余原始序列对照使用 `--min-ratio 1.4`。

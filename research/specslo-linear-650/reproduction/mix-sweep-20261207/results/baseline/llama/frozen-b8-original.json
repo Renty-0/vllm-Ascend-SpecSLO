@@ -1,0 +1,136 @@
+{
+  "model": "llama",
+  "batch": 8,
+  "contract": {
+    "model": "/data/shared_upload/models/Meta-Llama-3.1-70B-Instruct",
+    "tensor_parallel_size": 4,
+    "max_num_seqs": 8,
+    "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+    "prompt_token_ids_sha256": "2327fc4be1069c109fda2450767b5e0e5230a64ae7c6ba74fe38ea22cc754631",
+    "ascend_commit": "80610e4438dba05011b05f89fc45d91e96992671",
+    "vllm_commit": "ad7125a431e176d4161099480a66f0169609a690",
+    "physical_devices": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "benchmark_entrypoint": "/root/SpecSLO/official-v021-baseline-20261112/harness/examples/benchmark_nano_pearl_target_only.py",
+    "benchmark_entrypoint_sha256": "bba0d97eee4a1329c842dc8a54e882f68340eedc4b264e135e4f361d2a85a40b",
+    "launcher_sha256": {
+      "run_shared_baseline.sh": "630d114e4cca4912fd494ea06a08c3efff8cbd90048ba4cf7637f0ad71218dc7",
+      "run_shared_baseline_inner.sh": "ef2f2839e90c81223ec0f0f12830894d062014c6c5bb4d12444f5ffb283b32b6"
+    },
+    "safetensors_load_strategy": "eager",
+    "baseline_cudagraph_metrics": true,
+    "matmul_allreduce": "0",
+    "fused_mc2": "0",
+    "enforce_eager": false
+  },
+  "runs": [
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-original-matrix-20261209-r1/result.json",
+      "sha256": "89856aa78d1cec4882bf52d898732c4f1ee9fdc08e7feea54bb01e0c26cdb227",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+      "prompt_token_ids_sha256": "2327fc4be1069c109fda2450767b5e0e5230a64ae7c6ba74fe38ea22cc754631",
+      "batch": 8,
+      "goodput": 31.895555118398892,
+      "raw": 149.16810121028976,
+      "attained": 99,
+      "attained_by_class": {
+        "tight": 0,
+        "normal": 3,
+        "loose": 96
+      },
+      "counts_by_class": {
+        "tight": 271,
+        "normal": 96,
+        "loose": 96
+      },
+      "elapsed_seconds": 794.5934756714851
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-original-matrix-20261209-r2/result.json",
+      "sha256": "b5fc803d32bff033dcafc468ebfe5dc2cfc1a49ec66c8ce4bdc40bb65a34c41e",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+      "prompt_token_ids_sha256": "2327fc4be1069c109fda2450767b5e0e5230a64ae7c6ba74fe38ea22cc754631",
+      "batch": 8,
+      "goodput": 31.54260165008953,
+      "raw": 149.02269963256583,
+      "attained": 98,
+      "attained_by_class": {
+        "tight": 0,
+        "normal": 2,
+        "loose": 96
+      },
+      "counts_by_class": {
+        "tight": 271,
+        "normal": 96,
+        "loose": 96
+      },
+      "elapsed_seconds": 795.3687612172216
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-original-matrix-20261209-r3/result.json",
+      "sha256": "9a251fa781cd2082df5992866994ca90bc51fbd18c57d3bc149f53aa26225456",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+      "prompt_token_ids_sha256": "2327fc4be1069c109fda2450767b5e0e5230a64ae7c6ba74fe38ea22cc754631",
+      "batch": 8,
+      "goodput": 31.972888232274954,
+      "raw": 149.52977021760913,
+      "attained": 99,
+      "attained_by_class": {
+        "tight": 0,
+        "normal": 3,
+        "loose": 96
+      },
+      "counts_by_class": {
+        "tight": 271,
+        "normal": 96,
+        "loose": 96
+      },
+      "elapsed_seconds": 792.6715852469206
+    }
+  ],
+  "graph_audits": [
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-original-matrix-20261209-r1/graph-audit.json",
+      "log_sha256": "d1fb549d751826aff14125ffec9bb7dde0486bed7d66c04eafd710928566e591",
+      "observed_iterations": 15104,
+      "runtime_mode_counts": {
+        "FULL": 14570,
+        "PIECEWISE": 534
+      }
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-original-matrix-20261209-r2/graph-audit.json",
+      "log_sha256": "daf3a30d653145e8d51fe61fb413e469add25df786538d4942f60447b7b95b83",
+      "observed_iterations": 15089,
+      "runtime_mode_counts": {
+        "FULL": 14552,
+        "PIECEWISE": 537
+      }
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-original-matrix-20261209-r3/graph-audit.json",
+      "log_sha256": "dee341cea859c8698bb668d967482cf74ab057a708922cdfde701a0892f6c262",
+      "observed_iterations": 15151,
+      "runtime_mode_counts": {
+        "FULL": 14617,
+        "PIECEWISE": 534
+      }
+    }
+  ],
+  "aggregation": "arithmetic mean of three prespecified independent native runs",
+  "baseline_goodput_mean": 31.803681666921126,
+  "baseline_goodput_population_std": 0.18729154459831085,
+  "threshold_1_4x": 44.52515433368957,
+  "threshold_1_5x": 47.70552250038169,
+  "baseline_decode_graph_fallback_verified_zero": true
+}
