@@ -1,0 +1,78 @@
+{
+  "same_spec_code_commit": true,
+  "same_production_source": true,
+  "same_manifest": true,
+  "qwen_code_commit": "d8539a81fc740d8cea76a2b943c5ca4f7bbdfd72",
+  "llama_code_commit": "d8539a81fc740d8cea76a2b943c5ca4f7bbdfd72",
+  "spec_source_hashes": [
+    "0eccf8a392b44660254cfc5a6a40e318c43cf26c",
+    "c319e2c6803ce18e205054fe2a3500aefbfe3ee3",
+    "9cc11e76befdceb2bf99750704249c46878b3d32"
+  ],
+  "shared_script_sha256": {
+    "research/specslo-linear-650/run.sh": "cec0e6ad216dc72c1e5d219aa4a0210cba00c9de4d8bf795449105ed4447ce10",
+    "research/specslo-linear-650/body_candidate.sh": "66a503c15351e1c3ea73268e29bee799b708afe12d1b589d12ae44cbf2e0a304"
+  },
+  "extension_sha256": "f9499c28abdcfb4070f03c72ad94baea2d556ba088b8c2dbf966c9e63c1c6f23",
+  "physical_devices": "1,2,6,7",
+  "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+  "batch": 32,
+  "qwen": {
+    "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b32-original-r35-rope/result.json",
+    "sha256": "9ea994279ed127b97bbcc8db2aa1bd2ba7b690a30ac44087fe3ec00c4ca36f6d",
+    "spec_code_commit": "d8539a81fc740d8cea76a2b943c5ca4f7bbdfd72",
+    "spec_source_hashes": [
+      "0eccf8a392b44660254cfc5a6a40e318c43cf26c",
+      "c319e2c6803ce18e205054fe2a3500aefbfe3ee3",
+      "9cc11e76befdceb2bf99750704249c46878b3d32"
+    ],
+    "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+    "prompt_token_ids_sha256": "6f543c04a4580ae9363c4469504847a708b277d13eb708f71975887389f21815",
+    "batch": 32,
+    "goodput": 664.6499349961558,
+    "raw": 704.1943247213276,
+    "attained": 437,
+    "attained_by_class": {
+      "tight": 245,
+      "normal": 96,
+      "loose": 96
+    },
+    "counts_by_class": {
+      "tight": 271,
+      "normal": 96,
+      "loose": 96
+    },
+    "elapsed_seconds": 168.31717586889863
+  },
+  "llama": {
+    "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b32-original-r35-rope/result.json",
+    "sha256": "e3610d811e6d80ca5fd95bebc550af8ccc30326ee52975093de71f78af164629",
+    "spec_code_commit": "d8539a81fc740d8cea76a2b943c5ca4f7bbdfd72",
+    "spec_source_hashes": [
+      "0eccf8a392b44660254cfc5a6a40e318c43cf26c",
+      "c319e2c6803ce18e205054fe2a3500aefbfe3ee3",
+      "9cc11e76befdceb2bf99750704249c46878b3d32"
+    ],
+    "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+    "prompt_token_ids_sha256": "2327fc4be1069c109fda2450767b5e0e5230a64ae7c6ba74fe38ea22cc754631",
+    "batch": 32,
+    "goodput": 308.4109221375371,
+    "raw": 332.85374580344916,
+    "attained": 429,
+    "attained_by_class": {
+      "tight": 248,
+      "normal": 85,
+      "loose": 96
+    },
+    "counts_by_class": {
+      "tight": 271,
+      "normal": 96,
+      "loose": 96
+    },
+    "elapsed_seconds": 356.0963380895555
+  },
+  "qwen_gamma": 4,
+  "llama_gamma": 4,
+  "shared_decode_method": "serial linear full-window speculative decoding",
+  "note": "The model weights, tokenizers, MC2 qualification, and model-specific configuration may differ."
+}
