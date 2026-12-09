@@ -15,6 +15,17 @@ Llama 的 Raw 为 427.29 token/s，整轮 277.40 秒。三轮原生基线之间�
 
 Qwen 的 Raw 为 705.46 token/s，419/463 个请求达标，整轮 168.01 秒。对三轮原生基线首 token 均为 463/463 个一致，共同前缀中位数为 92、97、95 个 token。两组候选均以生产源码提交 `d8539a81` 运行，通过图固定点和零形状、容量回退检查。该数据对应 b64 的 40% tight 档。[Qwen 性能审计](results/qwen-b64-mix40-g5-r35-rope-three-run-audit.json) · [输出 token 对照](results/qwen-b64-mix40-g5-r35-rope-greedy-tokens.json) · [跨模型源码与设备核对](results/same-code-b64-40.json)
 
+## b64，原始请求序列
+
+原始序列的 463 个请求中有 271 个 tight、96 个 normal 和 96 个 loose。两组模型都固定 γ=4，分别在自身的三轮原生基线均值上验收 1.4×。
+
+| 模型 | 官方三轮 Goodput | 基线均值 | r35 Goodput | 倍率 | Raw | tight / normal / loose 达标数 |
+|---|---|---:|---:|---:|---:|---|
+| Llama | 122.39 / 122.11 / 121.20 | 121.90 | 294.02 | 2.412× | 336.96 | 249 / 80 / 75 |
+| Qwen | 283.88 / 393.77 / 379.76 | 352.47 | 675.76 | 1.917× | 739.67 | 231 / 96 / 96 |
+
+Llama 原生三轮的 loose 都有 96 个达标，tight 和 normal 均为零。Qwen 原生三轮的 normal 分别有 29、72、73 个达标，是该档 Goodput 波动的主要来源。三轮均值包含所有预定轮次。两组候选在相同推理源码、扩展、共享脚本和卡上复测。[Llama 对照](results/llama-b64-original-r35-rope-three-run-audit.json) · [Qwen 对照](results/qwen-b64-original-r35-rope-three-run-audit.json) · [同代码核对](results/same-code-b64-original.json)
+
 ## 运行方式
 
 以下命令从本目录运行。宿主需要已有的 CANN 9.0、Python 3.11、原生 v0.21.0 检出、预编译 Ascend 扩展和模型文件。路径见 `run_shared_baseline.sh`、`run_llama_candidate.sh` 和 `run_qwen_candidate.sh`。实验机分配的四张物理卡为 1、2、6、7。Qwen 使用已测 MC2 配置，Llama 关闭 MC2，两侧配置分别与各自基线匹配。
@@ -37,3 +48,15 @@ bash run_llama_candidate.sh 40 llama-b64-mix40-r35-repro
 使用同一清单将基线命令的 `llama` 换成 `qwen` 可测 Qwen TP4。Qwen 候选运行 `bash run_qwen_candidate.sh 40 qwen-b64-mix40-r35-repro`，实际固定 γ=4，清单允许的上限为 5。启动前两组模型都校验生产源码和共享脚本的哈希。重新运行时使用新的标签。
 
 每轮官方输出目录有 `run.log` 和 `result.json`。先对每轮执行 `audit_baseline_graph_log.py --log <run.log> --batch 64 --output <同目录>/graph-audit.json`。随后运行 `freeze_mix_baseline.py`，以三次官方结果的算术平均冻结基线。候选生成 `mechanism-gate.json` 后，用 `audit_three_run_baseline.py --min-ratio 1.5` 对照同清单，并用 `audit_greedy_outputs.py` 比较输出 token。各工具的 `--help` 列出完整参数。发布记录中的绝对路径及哈希对应采样时的实验目录。
+
+原始序列 b64 使用以下参数。给原生基线也导出同一清单，分别对两个模型各运行三次 `run_shared_baseline.sh`。这里显式传入清单路径，候选命令中的 `60` 仅是启动脚本的档位参数。
+
+```bash
+export SPECSLO_REQUEST_MANIFEST=/root/data/specslo-baselines/nano-pearl-ascend-v1/runtime/manifest.jsonl
+SPECSLO_BATCH_SIZE=64 SPECSLO_MAX_TARGET_BATCH=16 \
+SPECSLO_TIGHT_ACTIVE_CAP=8 SPECSLO_NORMAL_ACTIVE_CAP=8 SPECSLO_NORMAL_ACTIVE_HARD_CAP=8 \
+SPECSLO_LOOSE_ADMISSION_TIGHT_GATE=0 SPECSLO_LOOSE_ADMISSION_NORMAL_GATE=0 \
+bash run_llama_candidate.sh 60 llama-b64-original-repro
+SPECSLO_BATCH_SIZE=64 SPECSLO_MAX_TARGET_BATCH=32 \
+bash run_qwen_candidate.sh 60 qwen-b64-original-repro
+```

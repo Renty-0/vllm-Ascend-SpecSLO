@@ -1,0 +1,116 @@
+{
+  "status": "pass",
+  "batch": 64,
+  "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+  "baseline_goodput_mean": 352.4669593280633,
+  "frozen_baseline": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/frozen-b64-original.json",
+  "candidate_to_mean_ratio": 1.9172425734350775,
+  "min_ratio": 1.4,
+  "saturated_slo_exception": false,
+  "baselines": [
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-original-matrix-20261209-r1/result.json",
+      "sha256": "0c59fc06a1751ae429445c2a1eb49a88d316f00cb2eff5293171004d99f0126b",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+      "prompt_token_ids_sha256": "6f543c04a4580ae9363c4469504847a708b277d13eb708f71975887389f21815",
+      "batch": 64,
+      "goodput": 283.87774209998014,
+      "raw": 919.1286335125232,
+      "attained": 143,
+      "attained_by_class": {
+        "tight": 18,
+        "normal": 29,
+        "loose": 96
+      },
+      "counts_by_class": {
+        "tight": 271,
+        "normal": 96,
+        "loose": 96
+      },
+      "elapsed_seconds": 128.95692254416645
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-original-matrix-20261209-r2/result.json",
+      "sha256": "227c22b811ad3c6d286172946a41f5277f8706d95517e0c1ff8cc69b642421df",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+      "prompt_token_ids_sha256": "6f543c04a4580ae9363c4469504847a708b277d13eb708f71975887389f21815",
+      "batch": 64,
+      "goodput": 393.7651851222204,
+      "raw": 925.4481254395332,
+      "attained": 197,
+      "attained_by_class": {
+        "tight": 29,
+        "normal": 72,
+        "loose": 96
+      },
+      "counts_by_class": {
+        "tight": 271,
+        "normal": 96,
+        "loose": 96
+      },
+      "elapsed_seconds": 128.07633052766323
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-original-matrix-20261209-r3/result.json",
+      "sha256": "d11d6fe539e64c97693255a238cdd8b797197b958bedc038c575ec44e57daa76",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+      "prompt_token_ids_sha256": "6f543c04a4580ae9363c4469504847a708b277d13eb708f71975887389f21815",
+      "batch": 64,
+      "goodput": 379.7579507619893,
+      "raw": 925.4101642252687,
+      "attained": 190,
+      "attained_by_class": {
+        "tight": 21,
+        "normal": 73,
+        "loose": 96
+      },
+      "counts_by_class": {
+        "tight": 271,
+        "normal": 96,
+        "loose": 96
+      },
+      "elapsed_seconds": 128.08158434182405
+    }
+  ],
+  "candidate": {
+    "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b64-original-r35-rope/result.json",
+    "sha256": "fad3bb1c7cf975d7b633bf3320e96ca7a22af532b9c8cc31894b6aeafdb1b574",
+    "spec_code_commit": "d8539a81fc740d8cea76a2b943c5ca4f7bbdfd72",
+    "spec_source_hashes": [
+      "0eccf8a392b44660254cfc5a6a40e318c43cf26c",
+      "c319e2c6803ce18e205054fe2a3500aefbfe3ee3",
+      "9cc11e76befdceb2bf99750704249c46878b3d32"
+    ],
+    "manifest_sha256": "dc58dc5af1c5b28c6944f8f3faadeaae2dae34298c07b3ac84745d367c67d662",
+    "prompt_token_ids_sha256": "6f543c04a4580ae9363c4469504847a708b277d13eb708f71975887389f21815",
+    "batch": 64,
+    "goodput": 675.7646601529729,
+    "raw": 739.6667556757127,
+    "attained": 423,
+    "attained_by_class": {
+      "tight": 231,
+      "normal": 96,
+      "loose": 96
+    },
+    "counts_by_class": {
+      "tight": 271,
+      "normal": 96,
+      "loose": 96
+    },
+    "elapsed_seconds": 160.24513619206846
+  },
+  "baseline_ascend_commit": "80610e4438dba05011b05f89fc45d91e96992671",
+  "baseline_vllm_commit": "ad7125a431e176d4161099480a66f0169609a690",
+  "physical_devices": [
+    1,
+    2,
+    6,
+    7
+  ]
+}
