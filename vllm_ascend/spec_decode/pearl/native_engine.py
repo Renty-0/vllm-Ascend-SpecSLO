@@ -1043,6 +1043,22 @@ def plan_spec_rhythm_prefill_token_chunk(
     return tuple(chunks)
 
 
+def spec_rhythm_waiting_requests(
+    pending: Sequence[int],
+    staged: set[int],
+    request_params: Sequence[NativeSamplingParams],
+    *,
+    now: float | None,
+) -> tuple[int, ...]:
+    """Rows visible to admission on this poll. A None clock disables arrival gating."""
+    return tuple(
+        index
+        for index in pending
+        if index not in staged
+        and (now is None or (arrival := request_params[index].arrival_ts) is None or arrival <= now)
+    )
+
+
 def order_spec_rhythm_admission_candidates(
     request_indices: Sequence[int],
     *,
@@ -9722,17 +9738,18 @@ class NativePearlEngine:
             ready_indices: list[int] = []
             packed_tokens = 0
             token_budget_saturated = False
+            admission_candidates = spec_rhythm_waiting_requests(
+                pending_admission, staged_set, request_params, now=now if arrival_gated else None
+            )
             if admission_priority_enabled:
                 assert admission_slo_tpot_ms is not None
                 assert admission_arrival_ts is not None
                 admission_candidates = order_spec_rhythm_admission_candidates(
-                    pending_admission,
+                    admission_candidates,
                     slo_tpot_ms=admission_slo_tpot_ms,
                     arrival_ts=admission_arrival_ts,
                     enabled=True,
                 )
-            else:
-                admission_candidates = tuple(pending_admission)
             active_class_counts = spec_rhythm_active_class_counts(
                 (index for indices in (active_indices, staged_prefill_indices) for index in indices),
                 enabled=class_caps_enabled,
@@ -9765,38 +9782,18 @@ class NativePearlEngine:
             counters["spec_rhythm_admission_kv_reserved_peak"] = max(
                 counters["spec_rhythm_admission_kv_reserved_peak"], admission_reserved_pages
             )
-            ready_tight_pending = any(
-                index not in staged_set
-                and slo_counter_class(index) == "tight"
-                and (
-                    not arrival_gated
-                    or request_params[index].arrival_ts is None
-                    or float(request_params[index].arrival_ts) <= now
-                )
-                for index in pending_admission
+            ready_tight_pending = loose_admission_tight_gate >= 0 and any(
+                slo_counter_class(index) == "tight" for index in admission_candidates
             )
-            ready_normal_pending = any(
-                index not in staged_set
-                and slo_counter_class(index) == "normal"
-                and (
-                    not arrival_gated
-                    or request_params[index].arrival_ts is None
-                    or float(request_params[index].arrival_ts) <= now
-                )
-                for index in pending_admission
-            ) if loose_admission_normal_gate >= 0 else False
+            ready_normal_pending = loose_admission_normal_gate >= 0 and any(
+                slo_counter_class(index) == "normal" for index in admission_candidates
+            )
             pending_class_counts: dict[str, int] | None = None
             if class_caps_enabled:
                 pending_class_counts = {label: 0 for label in ("tight", "normal", "loose", "unclassified")}
-                for pending_index in pending_admission:
-                    if pending_index not in staged_set:
-                        pending_class_counts[slo_counter_class(pending_index)] += 1
+                for index in admission_candidates:
+                    pending_class_counts[slo_counter_class(index)] += 1
             for index in admission_candidates:
-                if index in staged_set:
-                    continue
-                arrival = request_params[index].arrival_ts
-                if arrival_gated and arrival is not None and arrival > now:
-                    continue
                 if (
                     loose_admission_tight_gate >= 0
                     and slo_counter_class(index) == "loose"

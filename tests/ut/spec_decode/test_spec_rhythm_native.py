@@ -18,6 +18,7 @@ from vllm_ascend.spec_decode.pearl.native_engine import (
     spec_rhythm_eager_class_floors,
     spec_rhythm_home_capacities,
     spec_rhythm_select_fixed_gamma_eager_budget,
+    spec_rhythm_waiting_requests,
 )
 from vllm_ascend.spec_decode.pearl.runtime import PearlDualModelScheduler
 from vllm_ascend.spec_decode.pearl.spec_rhythm import (
@@ -97,6 +98,23 @@ def test_registered_unique_active_fast_path_preserves_execution_plan():
         for index in trusted_plan.target_request_indices
     }
     assert trusted._ready_wait_cycles == checked._ready_wait_cycles
+
+
+def test_loose_cap_only_reserves_for_visible_higher_priority_requests():
+    params = [SimpleNamespace(arrival_ts=t) for t in (None, 3.0, 1.0, 4.0)]
+    classes = ["loose", "tight", "tight", "normal"]
+    pending = (0, 1, 2, 3)
+    staged = {2}
+    for now, expected, blocked in ((2.0, (0,), False), (3.0, (0, 1), True), (None, (0, 1, 3), True)):
+        waiting = spec_rhythm_waiting_requests(pending, staged, params, now=now)
+        assert waiting == expected
+        decision = spec_rhythm_class_cap_blocks(
+            "loose",
+            active_counts={"loose": 3},
+            pending_classes=[classes[i] for i in waiting],
+            class_caps={"loose": 3},
+        )
+        assert decision is blocked
 
 
 def test_slo_aware_admission_orders_strict_ready_requests_first():
