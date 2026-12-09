@@ -21,14 +21,19 @@ def main() -> None:
     assert document["target_tensor_parallel_size"] == 3
     assert document["online_arrivals"] is True
     assert document["spec_rhythm_linear_full_window"] is True
-    assert document["gamma"] == 4
-    assert 1 <= document["spec_rhythm_min_gamma"] <= 4
-    if document["spec_rhythm_min_gamma"] < 4:
+    assert document["gamma"] in (2, 3, 4, 5)
+    assert 1 <= document["spec_rhythm_min_gamma"] <= document["gamma"]
+    if document["spec_rhythm_min_gamma"] < document["gamma"]:
         assert document["spec_rhythm_verification_budget"] > 0
     assert document["runtime_environment"]["ASCEND_RT_VISIBLE_DEVICES"] == "0,1,2,3"
-    report = {"status": "pass", "result": measured,
-              "model": document["target_model"], "draft_model": document["draft_model"],
-              "mode": mode, "graph_fallbacks": 0}
+    report = {
+        "status": "pass",
+        "result": measured,
+        "model": document["target_model"],
+        "draft_model": document["draft_model"],
+        "mode": mode,
+        "graph_fallbacks": 0,
+    }
     report_path.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"status": "pass", "report": str(report_path)}))
 

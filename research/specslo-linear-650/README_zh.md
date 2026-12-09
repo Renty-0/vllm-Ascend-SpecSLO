@@ -1,5 +1,7 @@
 # SpecSLO `llama-b64-vchain`：Llama 70B b64 双 batch 候选
 
+> **Llama 结果的适用范围（2026-12-09）**　运行旧实现时，若 Transformers 将 `rope_theta` 放在 `rope_parameters` 中，Llama 的缩放频率会使用 10000。此环境的旧候选数据撤出验收。使用修复后的共享源码和匹配的三轮官方基线复测，见[双模型复现记录](reproduction/mix-sweep-20261207/README_zh.md)。
+
 本分支的 Llama 70B / 1B b64 结果、运行脚本和当前暂停状态见 [Llama 专用复现记录](reproduction/llama70b/REPRODUCE_zh.md)。它保留了原有 Qwen3-32B 线性候选，其逐步复现说明见 [Qwen 复现记录](REPRODUCE_zh.md)。两份文档分别记录非 Git 资产的 SHA、设备映射、运行命令及结果审计。
 
 Llama 3.2 1B TP1 draft + Llama 3.1 70B TP3 target 的 b64 双 batch、固定 γ=4 同配置两轮 Goodput 为 **230.42 / 225.01 token/s**，相对官方 vLLM Ascend v0.21.0 TP4 三轮均值 **122.58 token/s** 为 **1.858×**，实际活跃峰值均为 64。b32 在另一卡组上重新测得 baseline 三轮均值 **82.934 token/s**，同卡组 SpecSLO 首轮 **245.620 token/s（2.962×）**、实际峰值 32。b16 同卡组三轮 baseline 均值 **49.855 token/s**，SpecSLO 首轮 **77.189 token/s（1.548×）**，门禁通过；b8 正在测试。

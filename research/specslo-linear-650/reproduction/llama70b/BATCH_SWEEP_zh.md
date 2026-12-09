@@ -1,5 +1,7 @@
 # Llama 70B / 1B 的 b64、b32、b16、b8 对照
 
+> **Llama 结果的适用范围（2026-12-09）**　运行旧实现时，若 Transformers 将 `rope_theta` 放在 `rope_parameters` 中，Llama 的缩放频率会使用 10000。此环境的旧候选数据撤出验收。使用修复后的共享源码和匹配的三轮官方基线复测，见[双模型复现记录](../mix-sweep-20261207/README_zh.md)。
+
 每档先将官方 vLLM Ascend v0.21.0 的 Llama 3.1 70B TP4、MC2 OFF、自回归 baseline 独立测三轮，Goodput 取三轮算术平均并冻结 1.5× 门槛，然后测试 Llama 3.2 1B TP1 draft + 70B TP3 target 的 SpecSLO。SpecSLO 保持双 batch、rolling eager。**2026-11-30 已在同一物理 NPU 0、1、3、7 上完成四档 baseline 各三轮及 SpecSLO 各一轮最终独立复测；b64、b32、b16、b8 均超过本档 1.5× 门槛。**
 
 ## 最终独立复测（2026-11-30）

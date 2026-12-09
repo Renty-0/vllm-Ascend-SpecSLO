@@ -6,11 +6,22 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
 
-UNIFIED_SPEC_COMMIT = "2950e0d3a66c65a7a5fb903ae8cd40c6210375a3"
+SOURCE_PATHS = ("vllm_ascend", "csrc", "examples/benchmark_nano_pearl_speculative.py")
+EXPECTED_SOURCE = tuple(Path(__file__).with_name("shared-spec-source.sha").read_text().splitlines())
+
+
+def source_hashes(commit: str) -> tuple[str, ...]:
+    repo = Path(__file__).resolve().parents[4]
+    output = subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", *(f"{commit}:{path}" for path in SOURCE_PATHS)],
+        text=True,
+    )
+    return tuple(output.splitlines())
 
 
 def load(path: Path) -> dict:
@@ -50,27 +61,37 @@ def inspect(path: Path, manifest: Path, kind: str, batch: int) -> dict:
     if kind == "spec":
         run_dir = path.parent
         git_head = (run_dir / "git-head.txt").read_text().strip()
-        assert git_head == UNIFIED_SPEC_COMMIT, (path, "different SpecSLO code commit", git_head)
+        assert source_hashes(git_head) == EXPECTED_SOURCE, (path, "different SpecSLO production source", git_head)
         for line in (run_dir / "git-status.txt").read_text().splitlines():
             changed_path = line[3:]
-            assert not changed_path.startswith(("vllm_ascend/", "csrc/", "examples/benchmark_nano_pearl_speculative.py")), \
-                (path, "uncommitted production code", changed_path)
+            assert not changed_path.startswith(
+                ("vllm_ascend/", "csrc/", "examples/benchmark_nano_pearl_speculative.py")
+            ), (path, "uncommitted production code", changed_path)
         assert document["require_no_graph_fallback"] is True
         assert row["graph_qualification_fixed_point"] is True
         assert row["aclgraph_shape_fallbacks"] == 0
         assert row["aclgraph_capacity_fallbacks"] == 0
         for worker in row["measured_worker_aclgraph_deltas"]:
             for key, value in worker.items():
-                if key.startswith("aclgraph_") and any(term in key for term in ("failed_captures", "fallbacks", "validation_failures")):
+                if key.startswith("aclgraph_") and any(
+                    term in key for term in ("failed_captures", "fallbacks", "validation_failures")
+                ):
                     assert value == 0, (key, value)
-    return {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "spec_code_commit": UNIFIED_SPEC_COMMIT if kind == "spec" else None,
-            "manifest_sha256": digest, "prompt_token_ids_sha256": row["prompt_token_ids_sha256"],
-            "batch": batch, "goodput": paper["goodput_tokens_per_e2e_second"],
-            "raw": row.get("e2e_throughput_tokens_per_second", row.get("output_throughput_tokens_per_second")),
-            "attained": attained, "attained_by_class": {name: data["attained_requests"] for name, data in paper["by_class"].items()},
-            "counts_by_class": dict(Counter(item["slo_class"] for item in expected)),
-            "elapsed_seconds": elapsed}
+    return {
+        "path": str(path),
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "spec_code_commit": git_head if kind == "spec" else None,
+        "spec_source_hashes": EXPECTED_SOURCE if kind == "spec" else None,
+        "manifest_sha256": digest,
+        "prompt_token_ids_sha256": row["prompt_token_ids_sha256"],
+        "batch": batch,
+        "goodput": paper["goodput_tokens_per_e2e_second"],
+        "raw": row.get("e2e_throughput_tokens_per_second", row.get("output_throughput_tokens_per_second")),
+        "attained": attained,
+        "attained_by_class": {name: data["attained_requests"] for name, data in paper["by_class"].items()},
+        "counts_by_class": dict(Counter(item["slo_class"] for item in expected)),
+        "elapsed_seconds": elapsed,
+    }
 
 
 def main() -> None:
@@ -86,10 +107,16 @@ def main() -> None:
     candidate = inspect(args.candidate, args.manifest, "spec", args.batch)
     assert baseline["prompt_token_ids_sha256"] == candidate["prompt_token_ids_sha256"], "prompt tokenization differs"
     ratio = candidate["goodput"] / baseline["goodput"]
-    report = {"status": "pass" if ratio >= args.min_ratio else "fail", "ratio": ratio,
-              "min_ratio": args.min_ratio, "baseline": baseline, "candidate": candidate,
-              "same_manifest": True, "same_prompt_token_ids": True,
-              "baseline_graph_fallback_count_available": False}
+    report = {
+        "status": "pass" if ratio >= args.min_ratio else "fail",
+        "ratio": ratio,
+        "min_ratio": args.min_ratio,
+        "baseline": baseline,
+        "candidate": candidate,
+        "same_manifest": True,
+        "same_prompt_token_ids": True,
+        "baseline_graph_fallback_count_available": False,
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

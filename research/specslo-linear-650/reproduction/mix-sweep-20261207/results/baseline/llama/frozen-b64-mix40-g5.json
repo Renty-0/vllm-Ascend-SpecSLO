@@ -1,0 +1,136 @@
+{
+  "model": "llama",
+  "batch": 64,
+  "contract": {
+    "model": "/data/shared_upload/models/Meta-Llama-3.1-70B-Instruct",
+    "tensor_parallel_size": 4,
+    "max_num_seqs": 64,
+    "manifest_sha256": "317ebe53378a27ae475bd8775f0f34ccbf89ca5173e04b5c7448d158d233e222",
+    "prompt_token_ids_sha256": "5d36f52f307cca06dfc8530864bf7754a8114016143d2ba90978a7bbeffa028e",
+    "ascend_commit": "80610e4438dba05011b05f89fc45d91e96992671",
+    "vllm_commit": "ad7125a431e176d4161099480a66f0169609a690",
+    "physical_devices": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "benchmark_entrypoint": "/root/SpecSLO/official-v021-baseline-20261112/harness/examples/benchmark_nano_pearl_target_only.py",
+    "benchmark_entrypoint_sha256": "bba0d97eee4a1329c842dc8a54e882f68340eedc4b264e135e4f361d2a85a40b",
+    "launcher_sha256": {
+      "run_shared_baseline.sh": "630d114e4cca4912fd494ea06a08c3efff8cbd90048ba4cf7637f0ad71218dc7",
+      "run_shared_baseline_inner.sh": "ef2f2839e90c81223ec0f0f12830894d062014c6c5bb4d12444f5ffb283b32b6"
+    },
+    "safetensors_load_strategy": "eager",
+    "baseline_cudagraph_metrics": true,
+    "matmul_allreduce": "0",
+    "fused_mc2": "0",
+    "enforce_eager": false
+  },
+  "runs": [
+    {
+      "path": "results/baseline/llama/runs/official-v021-llama-b64-mix40-g5-20261208-r1v2/result.json",
+      "sha256": "b3895a116df32d384101c15bf6de0b72ffe446628d9993fe8fd7863727fd013f",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "317ebe53378a27ae475bd8775f0f34ccbf89ca5173e04b5c7448d158d233e222",
+      "prompt_token_ids_sha256": "5d36f52f307cca06dfc8530864bf7754a8114016143d2ba90978a7bbeffa028e",
+      "batch": 64,
+      "goodput": 168.46399437459024,
+      "raw": 561.1426575211171,
+      "attained": 139,
+      "attained_by_class": {
+        "loose": 139,
+        "normal": 0,
+        "tight": 0
+      },
+      "counts_by_class": {
+        "loose": 139,
+        "normal": 139,
+        "tight": 185
+      },
+      "elapsed_seconds": 211.22614438831806
+    },
+    {
+      "path": "results/baseline/llama/runs/official-v021-llama-b64-mix40-g5-20261208-r2/result.json",
+      "sha256": "eaf7691ae8483f023faab8c254f4c144d98b0b557bce0b93d3fd1c14c3b0035a",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "317ebe53378a27ae475bd8775f0f34ccbf89ca5173e04b5c7448d158d233e222",
+      "prompt_token_ids_sha256": "5d36f52f307cca06dfc8530864bf7754a8114016143d2ba90978a7bbeffa028e",
+      "batch": 64,
+      "goodput": 168.35389306780692,
+      "raw": 560.7759171970835,
+      "attained": 139,
+      "attained_by_class": {
+        "loose": 139,
+        "normal": 0,
+        "tight": 0
+      },
+      "counts_by_class": {
+        "loose": 139,
+        "normal": 139,
+        "tight": 185
+      },
+      "elapsed_seconds": 211.36428360268474
+    },
+    {
+      "path": "results/baseline/llama/runs/official-v021-llama-b64-mix40-g5-20261208-r3/result.json",
+      "sha256": "4bc1d1de060f784bef3ab58f0ad2052c3a749d6358ecc8d4186a11cac41f7308",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "317ebe53378a27ae475bd8775f0f34ccbf89ca5173e04b5c7448d158d233e222",
+      "prompt_token_ids_sha256": "5d36f52f307cca06dfc8530864bf7754a8114016143d2ba90978a7bbeffa028e",
+      "batch": 64,
+      "goodput": 168.25542231321887,
+      "raw": 560.447917489355,
+      "attained": 139,
+      "attained_by_class": {
+        "loose": 139,
+        "normal": 0,
+        "tight": 0
+      },
+      "counts_by_class": {
+        "loose": 139,
+        "normal": 139,
+        "tight": 185
+      },
+      "elapsed_seconds": 211.48798363097012
+    }
+  ],
+  "graph_audits": [
+    {
+      "path": "results/baseline/llama/runs/official-v021-llama-b64-mix40-g5-20261208-r1v2/graph-audit.json",
+      "log_sha256": "8b978bc0717f8c6a0d36dcbd1d111d038a77251351a5b7e5f0ae591ccf724bd6",
+      "observed_iterations": 2248,
+      "runtime_mode_counts": {
+        "PIECEWISE": 659,
+        "FULL": 1589
+      }
+    },
+    {
+      "path": "results/baseline/llama/runs/official-v021-llama-b64-mix40-g5-20261208-r2/graph-audit.json",
+      "log_sha256": "76d7a4d38e1db1cd8a73c0eac3bf99d71b047e298f5742bca06f393d2931b6eb",
+      "observed_iterations": 2239,
+      "runtime_mode_counts": {
+        "PIECEWISE": 658,
+        "FULL": 1581
+      }
+    },
+    {
+      "path": "results/baseline/llama/runs/official-v021-llama-b64-mix40-g5-20261208-r3/graph-audit.json",
+      "log_sha256": "264d3d7d44658f311d89f34df10793e8afb8b1a2e150ff477e74ee3943df5d43",
+      "observed_iterations": 2242,
+      "runtime_mode_counts": {
+        "PIECEWISE": 658,
+        "FULL": 1584
+      }
+    }
+  ],
+  "aggregation": "arithmetic mean of three prespecified independent native runs",
+  "baseline_goodput_mean": 168.35776991853868,
+  "baseline_goodput_population_std": 0.08519330441168453,
+  "threshold_1_4x": 235.70087788595413,
+  "threshold_1_5x": 252.53665487780802,
+  "baseline_decode_graph_fallback_verified_zero": true
+}

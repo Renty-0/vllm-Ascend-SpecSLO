@@ -8991,17 +8991,27 @@
     },
     "source_rebind_provenance": {
       "fresh_device_measurement": false,
-      "kind": "equivalent_mc2_wiring_after_llama_rope_change",
-      "new_commit": "2950e0d3a66c65a7a5fb903ae8cd40c6210375a3",
-      "new_source_sha256": "17c28cb98c3dd073b02e39bb21f528cbe99fa61ca932790d8fa3fc3eb6fdd73e",
-      "old_commit": "8fd4c4adcd5ffd28a70b16b70bc72dfc8bd6c162",
-      "old_model_sha256": "e0d9efe4572c7e87ad860b014ef146394ca44f53ac8d87d12edfed2b572422a1",
-      "old_source_sha256": "d1ec5326d4613e9361dbdf3f25c7053f95d3ea492f6721febe48274f4c88649d",
-      "original_profile_sha256": "ad9e0648810ed697679ee84b8bbc2939ea14bfb687d0215d27f403ad5526db1c",
-      "reviewed_equivalence_diff_sha256": "69d659a2af02d56e566e1096ea5ba8066a6ba279e12d1b9751c73c7ff4637e98",
-      "reviewed_model_diff_sha256": "cfd8f86318424bd87f2cb0ac79ed8efe391b187892399d0294ff8626592a5284"
+      "kind": "same_qwen_default_rotary_base_after_scaled_llama_fix",
+      "new_commit": "d8539a81",
+      "new_source_sha256": "b4f0ab8e61c65d130eb1cbf5b6e5a3f1713f3f13482e93a39824689d75b4a7ff",
+      "old_commit": "d23cee57",
+      "old_source_sha256": "17c28cb98c3dd073b02e39bb21f528cbe99fa61ca932790d8fa3fc3eb6fdd73e",
+      "original_profile_sha256": "d7344770c884dbb97be9763fafa49e4715ac1e0dc29aa4229a001f05b10094cb",
+      "previous_rebind": {
+        "fresh_device_measurement": false,
+        "kind": "equivalent_mc2_wiring_after_llama_rope_change",
+        "new_commit": "2950e0d3a66c65a7a5fb903ae8cd40c6210375a3",
+        "new_source_sha256": "17c28cb98c3dd073b02e39bb21f528cbe99fa61ca932790d8fa3fc3eb6fdd73e",
+        "old_commit": "8fd4c4adcd5ffd28a70b16b70bc72dfc8bd6c162",
+        "old_model_sha256": "e0d9efe4572c7e87ad860b014ef146394ca44f53ac8d87d12edfed2b572422a1",
+        "old_source_sha256": "d1ec5326d4613e9361dbdf3f25c7053f95d3ea492f6721febe48274f4c88649d",
+        "original_profile_sha256": "ad9e0648810ed697679ee84b8bbc2939ea14bfb687d0215d27f403ad5526db1c",
+        "reviewed_equivalence_diff_sha256": "69d659a2af02d56e566e1096ea5ba8066a6ba279e12d1b9751c73c7ff4637e98",
+        "reviewed_model_diff_sha256": "cfd8f86318424bd87f2cb0ac79ed8efe391b187892399d0294ff8626592a5284"
+      },
+      "reviewed_model_diff_sha256": "6914464fb7230fa930d35b373b78a24fbafb48e5a235c32f359b12ce9350cd20"
     },
-    "source_sha256": "17c28cb98c3dd073b02e39bb21f528cbe99fa61ca932790d8fa3fc3eb6fdd73e",
+    "source_sha256": "b4f0ab8e61c65d130eb1cbf5b6e5a3f1713f3f13482e93a39824689d75b4a7ff",
     "standalone_chained_flush": true,
     "tensor_parallel_size": 3
   },

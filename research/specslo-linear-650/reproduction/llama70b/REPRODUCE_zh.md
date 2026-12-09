@@ -1,5 +1,7 @@
 # Llama 70B / 1B 的 SpecSLO 1+3 复现记录（`llama-b64-vchain`）
 
+> **Llama 结果的适用范围（2026-12-09）**　运行旧实现时，若 Transformers 将 `rope_theta` 放在 `rope_parameters` 中，Llama 的缩放频率会使用 10000。此环境的旧候选数据撤出验收。使用修复后的共享源码和匹配的三轮官方基线复测，见[双模型复现记录](../mix-sweep-20261207/README_zh.md)。
+
 **当前同卡组最终复测：b64、b32、b16、b8 均通过各自三轮官方 baseline 均值的 1.5×。** 四档均用物理 NPU `0,1,3,7`、相同请求与输入、引擎内部 paper TPOT。各档 SpecSLO Goodput 依次为 **226.253 / 245.710 / 182.112 / 109.487 token/s**，相对各档新冻结 baseline 分别为 **1.854× / 2.957× / 3.643× / 3.462×**。四档输出完整、零缺失计时、图资格达到固定点，正式阶段图 shape/capacity 回退均为 0。完整合同、逐档门槛和门禁结果见 [BATCH_SWEEP_zh.md](BATCH_SWEEP_zh.md)。
 
 同机复测当前配置的入口为 [`run_final_candidate.sh`](run_final_candidate.sh)。例如从仓库根目录运行 `bash research/specslo-linear-650/reproduction/llama70b/run_final_candidate.sh 16 llama70b-b16-new-tag`；脚本先核验冻结 baseline 的三轮原始结果哈希，再运行对应档位的 SpecSLO 并写出 `final-compare.json`。b16、b8 的启动脚本均关闭 target-only 回退。此处的回退是逐请求解码策略，与图执行回退计数不同；四档图回退计数均为 0。

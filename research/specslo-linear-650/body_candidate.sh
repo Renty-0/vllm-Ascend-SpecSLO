@@ -72,6 +72,7 @@ normal_active_hard_cap=${SPECSLO_NORMAL_ACTIVE_HARD_CAP:-0}
 loose_admission_normal_gate=${SPECSLO_LOOSE_ADMISSION_NORMAL_GATE:--1}
 eager_class_floor_bias=${SPECSLO_EAGER_CLASS_FLOOR_BIAS:-0}
 online_target_max_batch=${SPECSLO_ONLINE_TARGET_MAX_BATCH:-0}
+gloo_correction=${SPECSLO_GLOO_CORRECTION:-1}
 stable_target_dense_max_capacity=${SPECSLO_STABLE_TARGET_DENSE_MAX_CAPACITY:-0}
 target_nz_mode=${SPECSLO_TARGET_NZ_MODE:-default}
 target_large_m_nz_min_rows=${SPECSLO_TARGET_LARGE_M_NZ_MIN_ROWS:-192}
@@ -89,6 +90,10 @@ if [[ ! $gamma =~ ^[1-8]$ ]] || [[ ! $min_gamma =~ ^[1-8]$ ]] || \
 fi
 if [[ $slo_home_partition != 0 && $slo_home_partition != 1 ]]; then
   echo "SPECSLO_SLO_HOME_PARTITION must be 0 or 1" >&2
+  exit 2
+fi
+if [[ $gloo_correction != 0 && $gloo_correction != 1 ]]; then
+  echo "SPECSLO_GLOO_CORRECTION must be 0 or 1" >&2
   exit 2
 fi
 if [[ ! $normal_active_cap =~ ^[0-9]+$ ]] || (( normal_active_cap > 64 )); then
@@ -130,6 +135,14 @@ case "$target_max_batch" in
   12|16)
     mixed_target_verify_capacities=8,16
     ;;
+  20)
+    # The mixed prefill graph supports only its qualified request capacities;
+    # decode-only verification may still use a 20-row target limit.
+    mixed_target_verify_capacities=8,16
+    ;;
+  24)
+    mixed_target_verify_capacities=8,16,24
+    ;;
   32|36|40|48|64)
     # Mixed verification+prefill graphs are much larger than decode-only
     # target graphs.  Keep their proven 32-row family resident and let the
@@ -137,7 +150,7 @@ case "$target_max_batch" in
     mixed_target_verify_capacities=8,16,24,32
     ;;
   *)
-    echo "SPECSLO_MAX_TARGET_BATCH must be 8, 12, 16, 32, 36, 40, 48, or 64" >&2
+    echo "SPECSLO_MAX_TARGET_BATCH must be 8, 12, 16, 20, 24, 32, 36, 40, 48, or 64" >&2
     exit 2
     ;;
 esac
@@ -425,7 +438,7 @@ export VLLM_ASCEND_SPECRHYTHM_STABLE_TARGET_VERIFY_DENSE_MAX_CAPACITY=$stable_ta
 export VLLM_ASCEND_SPECRHYTHM_STABLE_TARGET_VERIFY_REQUEST_BUCKET=$stable_target_request_bucket
 export VLLM_ASCEND_SPECRHYTHM_MIXED_DRAFT_PREFILL=0
 export VLLM_ASCEND_SPECRHYTHM_OVERLAP_DRAFT_PREFILL=0
-export VLLM_ASCEND_SPECRHYTHM_GLOO_CORRECTION=1
+export VLLM_ASCEND_SPECRHYTHM_GLOO_CORRECTION=$gloo_correction
 export VLLM_ASCEND_SPECRHYTHM_GLOO_ACCOUNTING=1
 export VLLM_ASCEND_SPECRHYTHM_GLOO_PROPOSAL=1
 export VLLM_ASCEND_SPECRHYTHM_GLOO_PROPOSAL_REUSE_HOST_CONTINUATION=$host_continuation_reuse
@@ -536,6 +549,7 @@ if [[ $validate_only == 0 ]]; then
   printf 'target_max_batch=%s\nmixed_target_verify_capacities=%s\n' \
     "$target_max_batch" "$mixed_target_verify_capacities"
   printf 'online_target_max_batch=%s\n' "$online_target_max_batch"
+  printf 'gloo_correction=%s\n' "$gloo_correction"
   printf 'stable_target_dense_max_capacity=%s\n' "$stable_target_dense_max_capacity"
   printf 'target_nz_mode=%s\ntarget_large_m_nz_min_rows=%s\n' \
     "$target_nz_mode" "$target_large_m_nz_min_rows"
