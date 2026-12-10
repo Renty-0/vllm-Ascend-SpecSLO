@@ -1,0 +1,136 @@
+{
+  "model": "qwen",
+  "batch": 64,
+  "contract": {
+    "model": "/root/data/shared-models/Qwen3-32B",
+    "tensor_parallel_size": 4,
+    "max_num_seqs": 64,
+    "manifest_sha256": "a938f972e3f32a3218713955179c46850fa3da198f0e29e933053d366664921f",
+    "prompt_token_ids_sha256": "a08e53bc4772b34d52d63a97b451a84995d5bbef91f1112a69129f92fde96901",
+    "ascend_commit": "80610e4438dba05011b05f89fc45d91e96992671",
+    "vllm_commit": "ad7125a431e176d4161099480a66f0169609a690",
+    "physical_devices": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "benchmark_entrypoint": "/root/SpecSLO/official-v021-baseline-20261112/harness/examples/benchmark_nano_pearl_target_only.py",
+    "benchmark_entrypoint_sha256": "bba0d97eee4a1329c842dc8a54e882f68340eedc4b264e135e4f361d2a85a40b",
+    "launcher_sha256": {
+      "run_shared_baseline.sh": "630d114e4cca4912fd494ea06a08c3efff8cbd90048ba4cf7637f0ad71218dc7",
+      "run_shared_baseline_inner.sh": "ef2f2839e90c81223ec0f0f12830894d062014c6c5bb4d12444f5ffb283b32b6"
+    },
+    "safetensors_load_strategy": "eager",
+    "baseline_cudagraph_metrics": true,
+    "matmul_allreduce": "1",
+    "fused_mc2": "0",
+    "enforce_eager": false
+  },
+  "runs": [
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r1/result.json",
+      "sha256": "89acadecd45035c71324ed3c0b75f60a50b63ac677f93dd71e0b272d1719b995",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "a938f972e3f32a3218713955179c46850fa3da198f0e29e933053d366664921f",
+      "prompt_token_ids_sha256": "a08e53bc4772b34d52d63a97b451a84995d5bbef91f1112a69129f92fde96901",
+      "batch": 64,
+      "goodput": 355.80405549049675,
+      "raw": 925.4903241129214,
+      "attained": 178,
+      "attained_by_class": {
+        "loose": 70,
+        "tight": 72,
+        "normal": 36
+      },
+      "counts_by_class": {
+        "loose": 70,
+        "tight": 324,
+        "normal": 69
+      },
+      "elapsed_seconds": 128.07049075700343
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r2/result.json",
+      "sha256": "0bc088eab4349924b80c3d1584059a63948a917a436800056c286bfeed8c3df6",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "a938f972e3f32a3218713955179c46850fa3da198f0e29e933053d366664921f",
+      "prompt_token_ids_sha256": "a08e53bc4772b34d52d63a97b451a84995d5bbef91f1112a69129f92fde96901",
+      "batch": 64,
+      "goodput": 359.6524688261671,
+      "raw": 925.106072591752,
+      "attained": 180,
+      "attained_by_class": {
+        "loose": 70,
+        "tight": 72,
+        "normal": 38
+      },
+      "counts_by_class": {
+        "loose": 70,
+        "tight": 324,
+        "normal": 69
+      },
+      "elapsed_seconds": 128.12368604168296
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r3/result.json",
+      "sha256": "2c65ac8a06cb4b41586f5650ecc2d35f0870ccdc94043cfeb9b0f76556903889",
+      "spec_code_commit": null,
+      "spec_source_hashes": null,
+      "manifest_sha256": "a938f972e3f32a3218713955179c46850fa3da198f0e29e933053d366664921f",
+      "prompt_token_ids_sha256": "a08e53bc4772b34d52d63a97b451a84995d5bbef91f1112a69129f92fde96901",
+      "batch": 64,
+      "goodput": 357.4905171990526,
+      "raw": 924.6821757718511,
+      "attained": 179,
+      "attained_by_class": {
+        "loose": 70,
+        "tight": 72,
+        "normal": 37
+      },
+      "counts_by_class": {
+        "loose": 70,
+        "tight": 324,
+        "normal": 69
+      },
+      "elapsed_seconds": 128.18242105841637
+    }
+  ],
+  "graph_audits": [
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r1/graph-audit.json",
+      "log_sha256": "708c7176300c8763ad49314d4d16a06f03d2188911aa7d52153531f54c8bacf2",
+      "observed_iterations": 3148,
+      "runtime_mode_counts": {
+        "FULL": 2579,
+        "PIECEWISE": 569
+      }
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r2/graph-audit.json",
+      "log_sha256": "b6ee56f292c942ab81c387072d5321b03551701165b8d8523a3db19d7787532c",
+      "observed_iterations": 3129,
+      "runtime_mode_counts": {
+        "FULL": 2555,
+        "PIECEWISE": 574
+      }
+    },
+    {
+      "path": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r3/graph-audit.json",
+      "log_sha256": "45ca78d9cfd22fac44c4b1d6ca527b86a63da1fe195b1197a6c2b97b5d543cec",
+      "observed_iterations": 3143,
+      "runtime_mode_counts": {
+        "FULL": 2569,
+        "PIECEWISE": 574
+      }
+    }
+  ],
+  "aggregation": "arithmetic mean of three prespecified independent native runs",
+  "baseline_goodput_mean": 357.64901383857216,
+  "baseline_goodput_population_std": 1.5751004600967629,
+  "threshold_1_4x": 500.708619374001,
+  "threshold_1_5x": 536.4735207578583,
+  "baseline_decode_graph_fallback_verified_zero": true
+}

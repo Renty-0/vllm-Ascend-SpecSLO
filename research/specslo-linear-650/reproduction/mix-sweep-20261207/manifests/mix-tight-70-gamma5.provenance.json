@@ -1,0 +1,12 @@
+{
+  "source": "research/specslo-linear-650/reproduction/mix-sweep-20261207/manifests/mix-tight-70.jsonl",
+  "source_sha256": "b4921cf16dc9d4e937aef7d888a7751b4a0209db030b9d0ad757a6a78fd9d3d2",
+  "derived": "research/specslo-linear-650/reproduction/mix-sweep-20261207/manifests/mix-tight-70-gamma5.jsonl",
+  "derived_sha256": "a938f972e3f32a3218713955179c46850fa3da198f0e29e933053d366664921f",
+  "changed_field": "per_request_gamma",
+  "old_value": 4,
+  "new_value": 5,
+  "changed_rows": 463,
+  "unchanged_fields_verified": true,
+  "note": "Official baseline must be rerun with this exact manifest before a formal ratio is reported."
+}

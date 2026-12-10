@@ -1,0 +1,56 @@
+[
+  {
+    "left": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r1/result.json",
+    "right": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r2/result.json",
+    "type": "native/native",
+    "requests": 463,
+    "first_token_matches": 463,
+    "median_common_prefix_tokens": 107,
+    "all_tokens_match": 77
+  },
+  {
+    "left": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r1/result.json",
+    "right": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r3/result.json",
+    "type": "native/native",
+    "requests": 463,
+    "first_token_matches": 463,
+    "median_common_prefix_tokens": 112,
+    "all_tokens_match": 70
+  },
+  {
+    "left": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r1/result.json",
+    "right": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b64-mix70-g5-r35-rope/result.json",
+    "type": "candidate/native",
+    "requests": 463,
+    "first_token_matches": 463,
+    "median_common_prefix_tokens": 97,
+    "all_tokens_match": 63
+  },
+  {
+    "left": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r2/result.json",
+    "right": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r3/result.json",
+    "type": "native/native",
+    "requests": 463,
+    "first_token_matches": 463,
+    "median_common_prefix_tokens": 118,
+    "all_tokens_match": 68
+  },
+  {
+    "left": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r2/result.json",
+    "right": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b64-mix70-g5-r35-rope/result.json",
+    "type": "candidate/native",
+    "requests": 463,
+    "first_token_matches": 463,
+    "median_common_prefix_tokens": 97,
+    "all_tokens_match": 58
+  },
+  {
+    "left": "/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-mix70-g5-matrix-20261209-r3/result.json",
+    "right": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b64-mix70-g5-r35-rope/result.json",
+    "type": "candidate/native",
+    "requests": 463,
+    "first_token_matches": 463,
+    "median_common_prefix_tokens": 99,
+    "all_tokens_match": 60
+  }
+]
