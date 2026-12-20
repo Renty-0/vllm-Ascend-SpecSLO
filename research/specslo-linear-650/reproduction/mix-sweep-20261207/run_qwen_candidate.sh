@@ -22,7 +22,7 @@ export SPECSLO_REQUEST_MANIFEST=${SPECSLO_REQUEST_MANIFEST:-$repro/manifests/mix
 export SPECSLO_RESULT_ROOT="$repro/results/qwen"
 export SPECSLO_PRODUCTION_GATE_SCRIPT="$repro/gate_mix.py"
 export SPECSLO_MC2_PROFILE="$repro/profiles/mc2-profile-qwen-llama-rope-rebind.json"
-export SPECSLO_VISIBLE_DEVICES=1,2,6,7 SPECSLO_BATCH_SIZE=${SPECSLO_BATCH_SIZE:-64}
+export SPECSLO_VISIBLE_DEVICES=${SPECSLO_VISIBLE_DEVICES:-1,2,6,7} SPECSLO_BATCH_SIZE=${SPECSLO_BATCH_SIZE:-64}
 export SPECSLO_MC2_MODE=on SPECSLO_ABLATION_MODE=auto
 export SPECSLO_DRAFT_MODEL=/root/data/shared-models/Qwen3-0.6B
 export SPECSLO_TARGET_MODEL=/root/data/shared-models/Qwen3-32B

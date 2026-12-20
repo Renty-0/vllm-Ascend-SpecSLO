@@ -21,6 +21,8 @@ HUST-maintained Ascend/NPU plugin paired with vLLM-HUST
 
 # vLLM-Ascend-SpecSLO
 
+[**SpecSLO-fixChian · 固定 γ=4 的四数据集实验、复现与逐请求结果**](research/specslo-linear-650/reproduction/fixchain-complete/README_zh.md)
+
 本仓库是基于 vLLM-Ascend-HUST 的 Ascend/NPU SpecSLO 实现，包含
 nano-PEARL 原生运行时、树状投机解码基础设施、SLO 调度与 Ascend
 图/通信适配。完整的中文迁移记录见

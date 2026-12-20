@@ -50,7 +50,7 @@ import vllm_ascend
 run, batch, model = Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 root = Path('/root/SpecSLO/official-v021-baseline-20261019')
 benchmark_entrypoint = Path('/root/SpecSLO/official-v021-baseline-20261112/harness/examples/benchmark_nano_pearl_target_only.py')
-repro = Path('/root/SpecSLO/specslo-linear-650-publish/research/specslo-linear-650/reproduction/mix-sweep-20261207')
+repro = run.parents[4]
 git = lambda path: subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip()
 tracked_changes = any(subprocess.check_output(
     ['git', '-C', str(root / name), 'status', '--porcelain', '--untracked-files=no'],
@@ -80,7 +80,9 @@ assert not tracked_changes, 'Native inference source has tracked modifications'
 (run / 'launch-environment.json').write_text(json.dumps(data, indent=2) + '\n')
 PY
 
-exec timeout --signal=TERM --kill-after=30 1800 python -B -u \
+limit=1800
+if [[ "$model" == llama ]]; then limit=5400; fi
+exec timeout --signal=TERM --kill-after=30 "$limit" python -B -u \
   /root/SpecSLO/official-v021-baseline-20261112/harness/examples/benchmark_nano_pearl_target_only.py \
   --model "$target_model" --tensor-parallel-size 4 --dtype bfloat16 \
   --safetensors-load-strategy eager \

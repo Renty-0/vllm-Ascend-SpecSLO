@@ -1,0 +1,56 @@
+[
+  {
+    "left": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r1/result.json",
+    "right": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r2/result.json",
+    "type": "native/native",
+    "requests": 463,
+    "first_token_matches": 462,
+    "median_common_prefix_tokens": 256,
+    "all_tokens_match": 277
+  },
+  {
+    "left": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r1/result.json",
+    "right": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r3/result.json",
+    "type": "native/native",
+    "requests": 463,
+    "first_token_matches": 461,
+    "median_common_prefix_tokens": 256,
+    "all_tokens_match": 261
+  },
+  {
+    "left": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r1/result.json",
+    "right": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b16-tight60-mt46-20261217-r35/result.json",
+    "type": "candidate/native",
+    "requests": 463,
+    "first_token_matches": 458,
+    "median_common_prefix_tokens": 253,
+    "all_tokens_match": 230
+  },
+  {
+    "left": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r2/result.json",
+    "right": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r3/result.json",
+    "type": "native/native",
+    "requests": 463,
+    "first_token_matches": 462,
+    "median_common_prefix_tokens": 256,
+    "all_tokens_match": 252
+  },
+  {
+    "left": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r2/result.json",
+    "right": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b16-tight60-mt46-20261217-r35/result.json",
+    "type": "candidate/native",
+    "requests": 463,
+    "first_token_matches": 459,
+    "median_common_prefix_tokens": 256,
+    "all_tokens_match": 238
+  },
+  {
+    "left": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r3/result.json",
+    "right": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b16-tight60-mt46-20261217-r35/result.json",
+    "type": "candidate/native",
+    "requests": 463,
+    "first_token_matches": 460,
+    "median_common_prefix_tokens": 247,
+    "all_tokens_match": 224
+  }
+]

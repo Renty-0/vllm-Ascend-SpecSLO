@@ -1,4 +1,6 @@
-# SpecSLO `llama-b64-vchain`：Llama 70B b64 双 batch 候选
+# SpecSLO 固定串行 γ=4
+
+[2026-12-17 四数据集双模型实验与复现](reproduction/fixchain-complete/README_zh.md)覆盖 b8、b16、b32、b64。以下保留早期工作记录。
 
 > **Llama 结果的适用范围（2026-12-09）**　运行旧实现时，若 Transformers 将 `rope_theta` 放在 `rope_parameters` 中，Llama 的缩放频率会使用 10000。此环境的旧候选数据撤出验收。使用修复后的共享源码和匹配的三轮官方基线复测，见[双模型复现记录](reproduction/mix-sweep-20261207/README_zh.md)。
 

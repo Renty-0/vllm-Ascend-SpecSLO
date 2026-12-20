@@ -1,0 +1,778 @@
+[
+  {
+    "model": "qwen",
+    "batch": 32,
+    "native": [
+      {
+        "raw": 708.8097761331632,
+        "goodput": 381.19575433511363,
+        "attained": 249,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b32-tight60-mt46-20261217-r1/result.json",
+        "sha256": "ec186f97419d020077727e5dc1404945512e0d932cb153c8f8706ff1fc404128",
+        "median_ms": {
+          "CNNDM": 43.05714662223181,
+          "HumanEval": 42.381124390885816,
+          "GSM8K": 41.81114196853741,
+          "MT-Bench": 43.55993763238075
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 64,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 725.202561742876,
+        "goodput": 449.5316095468799,
+        "attained": 287,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b32-tight60-mt46-20261217-r2/result.json",
+        "sha256": "75fb721cbd53254bcc1d48a74b7b66187607282b7e009c456ae33cf17f1ff98b",
+        "median_ms": {
+          "CNNDM": 41.94008528975246,
+          "HumanEval": 41.368251520907506,
+          "GSM8K": 42.09290446669911,
+          "MT-Bench": 42.86646800028393
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 102,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 725.5647582221345,
+        "goodput": 443.4877463863155,
+        "attained": 283,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b32-tight60-mt46-20261217-r3/result.json",
+        "sha256": "e664f9743d39d3a3d95e661b5e09e95b9261f032806f30887d79e2003f3cbb6d",
+        "median_ms": {
+          "CNNDM": 42.10292678908445,
+          "HumanEval": 41.38453296309308,
+          "GSM8K": 42.28124000837852,
+          "MT-Bench": 42.9542663941902
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 98,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 424.73837008943633,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 1.6205339898103879,
+        "hit_1_5x": true,
+        "small_exception": false,
+        "raw": 705.0537013928179,
+        "goodput": 688.3029655065953,
+        "attained": 452,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b32-tight60-mt46-20261217-r35/result.json",
+        "sha256": "a1889e1f194608e157bc732a7590d5feef2937a957e28b23ae48a1453044f6e5",
+        "median_ms": {
+          "CNNDM": 48.393700333690504,
+          "HumanEval": 33.07641308038001,
+          "GSM8K": 26.500956882955506,
+          "MT-Bench": 37.081819323248055
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 269,
+          "GSM8K": 46,
+          "MT-Bench": 44
+        },
+        "acceptance": 0.5066487544970172,
+        "gamma": 4
+      }
+    ]
+  },
+  {
+    "model": "llama",
+    "batch": 32,
+    "native": [
+      {
+        "raw": 412.78929113747,
+        "goodput": 82.91447964532334,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b32-tight60-mt46-20261217-r1/result.json",
+        "sha256": "b83d2e536f76595bb768acd7bb431f905fa0f34614f185d18972b4b22e4abebb",
+        "median_ms": {
+          "CNNDM": 73.2896758509014,
+          "HumanEval": 73.36239848245896,
+          "GSM8K": 73.66263542553497,
+          "MT-Bench": 74.33221072460583
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 412.04557814817105,
+        "goodput": 82.76509453084213,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b32-tight60-mt46-20261217-r2/result.json",
+        "sha256": "b274fc770cb85c24c4d112e5b2592ddaf8bf8158b8acef59df5fbe236f7a1c3a",
+        "median_ms": {
+          "CNNDM": 73.47117151221028,
+          "HumanEval": 73.24260822770157,
+          "GSM8K": 73.31519033505174,
+          "MT-Bench": 74.13087606892077
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 412.1903157747583,
+        "goodput": 82.7941670994655,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b32-tight60-mt46-20261217-r3/result.json",
+        "sha256": "23eae059a55c724767edfbe861b9e7dd6a26f002a969da3755271484e51908ab",
+        "median_ms": {
+          "CNNDM": 73.72526831932191,
+          "HumanEval": 73.32058002157282,
+          "GSM8K": 73.67616472674854,
+          "MT-Bench": 74.36230201983562
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 82.82458042521033,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 3.8002579403215186,
+        "hit_1_5x": true,
+        "small_exception": false,
+        "raw": 339.7003688554962,
+        "goodput": 314.7547694147038,
+        "attained": 429,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b32-tight60-mt46-20261217-r35/result.json",
+        "sha256": "2399aa52c806c7306e23ea90dd6e75c876b207cf1d993ec2ce2641585f5afbf3",
+        "median_ms": {
+          "CNNDM": 81.28403508999327,
+          "HumanEval": 28.65489610394434,
+          "GSM8K": 34.90374314151268,
+          "MT-Bench": 47.31173019081325
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 266,
+          "GSM8K": 44,
+          "MT-Bench": 26
+        },
+        "acceptance": 0.7189356880302905,
+        "gamma": 4
+      }
+    ]
+  },
+  {
+    "model": "qwen",
+    "batch": 64,
+    "native": [
+      {
+        "raw": 924.4517108051026,
+        "goodput": 317.4682980950568,
+        "attained": 159,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-tight60-mt46-20261217-r1/result.json",
+        "sha256": "26a619be14b6468bae832c2cd347eed5ce0dbe969757ce8aaa0a1bfe4b03be3e",
+        "median_ms": {
+          "CNNDM": 52.52364338230109,
+          "HumanEval": 51.231149517661834,
+          "GSM8K": 52.898062966960424,
+          "MT-Bench": 51.76010123886954
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 31,
+          "GSM8K": 17,
+          "MT-Bench": 18
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 923.3872675523586,
+        "goodput": 321.0914688465005,
+        "attained": 161,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-tight60-mt46-20261217-r2/result.json",
+        "sha256": "8d8151f55a9ef066c6f58d951f3fad2173f6e4536a03f6dfccf30a1c6df0fd62",
+        "median_ms": {
+          "CNNDM": 53.20151632440684,
+          "HumanEval": 50.37421250199259,
+          "GSM8K": 53.649750961085374,
+          "MT-Bench": 52.274750465585385
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 32,
+          "GSM8K": 17,
+          "MT-Bench": 19
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 925.6786316879201,
+        "goodput": 359.87506199530367,
+        "attained": 180,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b64-tight60-mt46-20261217-r3/result.json",
+        "sha256": "a64c8d316bebefdc23cd83b0611f1a41bc44a77f2ac34590c7f3c1b4696ee8a6",
+        "median_ms": {
+          "CNNDM": 49.47483951582399,
+          "HumanEval": 49.13217753346544,
+          "GSM8K": 50.87296372039418,
+          "MT-Bench": 48.594256310934725
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 38,
+          "GSM8K": 21,
+          "MT-Bench": 28
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 332.8116096456203,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 2.104645511454854,
+        "hit_1_5x": true,
+        "small_exception": false,
+        "raw": 740.43050951035,
+        "goodput": 700.4504604007199,
+        "attained": 438,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b64-tight60-mt46-20261217-r35/result.json",
+        "sha256": "9bc6e161710ba208ab62677960e4f7fef2bd6dc01663bb57736551005bd03c6d",
+        "median_ms": {
+          "CNNDM": 66.54687018271943,
+          "HumanEval": 33.737139873665,
+          "GSM8K": 27.34938888443139,
+          "MT-Bench": 37.31861706910422
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 255,
+          "GSM8K": 46,
+          "MT-Bench": 44
+        },
+        "acceptance": 0.5072467893250752,
+        "gamma": 4
+      }
+    ]
+  },
+  {
+    "model": "llama",
+    "batch": 64,
+    "native": [
+      {
+        "raw": 618.3039755044371,
+        "goodput": 124.19496700197115,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b64-tight60-mt46-20261217-r1/result.json",
+        "sha256": "30e02aca2abfc55c2e80733542dd867961664a764aeaeb656178e9d43d5bf351",
+        "median_ms": {
+          "CNNDM": 94.11888124122925,
+          "HumanEval": 93.51117403912212,
+          "GSM8K": 93.403467758435,
+          "MT-Bench": 93.32512695891637
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 617.6331838276859,
+        "goodput": 124.06022914897362,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b64-tight60-mt46-20261217-r2/result.json",
+        "sha256": "b9c681a97e415231b7eabf74d37e01940a09be5b9322c865ceeea2e50cd66a4e",
+        "median_ms": {
+          "CNNDM": 94.77683260956837,
+          "HumanEval": 93.93387667842035,
+          "GSM8K": 94.0126679270179,
+          "MT-Bench": 93.93708766128839
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 616.7701367689856,
+        "goodput": 123.8868741242239,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b64-tight60-mt46-20261217-r3/result.json",
+        "sha256": "85d89e8d38ae6295b304d97fc0dea05a4b42a1d44b6ab2896675984b4b8949cc",
+        "median_ms": {
+          "CNNDM": 94.89256861343165,
+          "HumanEval": 93.91250127737294,
+          "GSM8K": 93.92616483910388,
+          "MT-Bench": 93.96845277933608
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 124.04735675838955,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 2.4388092742624017,
+        "hit_1_5x": true,
+        "small_exception": false,
+        "raw": 340.8038730486011,
+        "goodput": 302.52784411009725,
+        "attained": 411,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b64-tight60-mt46-20261217-r35/result.json",
+        "sha256": "2a3251a6dd45ba4b1426fa8d1f3d889f6c8602de21e10665b69a49ff2b633bb9",
+        "median_ms": {
+          "CNNDM": 111.81155112899432,
+          "HumanEval": 28.67901935314876,
+          "GSM8K": 35.353678406863764,
+          "MT-Bench": 45.14299405855127
+        },
+        "passed": {
+          "CNNDM": 71,
+          "HumanEval": 268,
+          "GSM8K": 45,
+          "MT-Bench": 27
+        },
+        "acceptance": 0.7209307155516171,
+        "gamma": 4
+      }
+    ]
+  },
+  {
+    "model": "qwen",
+    "batch": 16,
+    "native": [
+      {
+        "raw": 458.0442981957122,
+        "goodput": 458.0442981957122,
+        "attained": 463,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b16-tight60-mt46-20261217-r1/result.json",
+        "sha256": "8259e47c2a8ab7aaf53cef7621d40e0d3d97e0cee7168298ea21304bda73b45d",
+        "median_ms": {
+          "CNNDM": 34.04544414843258,
+          "HumanEval": 33.329061653603276,
+          "GSM8K": 33.64942038933805,
+          "MT-Bench": 33.60457995131583
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 455.33795147672737,
+        "goodput": 455.33795147672737,
+        "attained": 463,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b16-tight60-mt46-20261217-r2/result.json",
+        "sha256": "ab01677ee6459ef4072aa85760d0725edcc93d446206c8afe4bc0336c64b1f63",
+        "median_ms": {
+          "CNNDM": 34.3480849169282,
+          "HumanEval": 33.57459540893615,
+          "GSM8K": 33.41622404877853,
+          "MT-Bench": 33.759696821107354
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 458.0429971868508,
+        "goodput": 458.0429971868508,
+        "attained": 463,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b16-tight60-mt46-20261217-r3/result.json",
+        "sha256": "49b9462edcc3404dc3d50ebb14787da831104f95483d30ce63b75f734f9d4866",
+        "median_ms": {
+          "CNNDM": 33.97223021602258,
+          "HumanEval": 33.39423165016342,
+          "GSM8K": 33.24573205281922,
+          "MT-Bench": 33.55621639730089
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 457.1417489530968,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 1.0824576171999012,
+        "hit_1_5x": false,
+        "small_exception": true,
+        "raw": 494.83656829436455,
+        "goodput": 494.83656829436455,
+        "attained": 463,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b16-tight60-mt46-20261217-r35/result.json",
+        "sha256": "4ba7b53d0916c12e01e53bd853e6c650fe58270093cc833d2f4c7bb33ebdbd22",
+        "median_ms": {
+          "CNNDM": 38.20003180226195,
+          "HumanEval": 28.92700891243294,
+          "GSM8K": 26.600113230415445,
+          "MT-Bench": 34.00493968365481
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": 0.5068555550494238,
+        "gamma": 4
+      }
+    ]
+  },
+  {
+    "model": "llama",
+    "batch": 16,
+    "native": [
+      {
+        "raw": 242.04829001748993,
+        "goodput": 48.618770997033614,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r1/result.json",
+        "sha256": "55a90547edfb2b2490abd842abc7083e5ef85cc9b47082811d227051679bb225",
+        "median_ms": {
+          "CNNDM": 64.58311272035644,
+          "HumanEval": 64.29770084105257,
+          "GSM8K": 64.55550702867185,
+          "MT-Bench": 63.93242945250677
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 242.86079919004592,
+        "goodput": 48.78197478331376,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r2/result.json",
+        "sha256": "5f184b9aafebce75d0474f3a576d92c2f69055ff12e4d66c3b51855cc1460eea",
+        "median_ms": {
+          "CNNDM": 64.44083504356968,
+          "HumanEval": 64.00115201995504,
+          "GSM8K": 63.56627449986263,
+          "MT-Bench": 63.953124162253516
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 242.52835236035594,
+        "goodput": 48.715198206291795,
+        "attained": 93,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b16-tight60-mt46-20261217-r3/result.json",
+        "sha256": "7dd93286f2c56f3d797f94adbda26d6f6be2a514f86045bdb8119978c32973ff",
+        "median_ms": {
+          "CNNDM": 64.28130463609705,
+          "HumanEval": 63.88455080559652,
+          "GSM8K": 63.93008621307672,
+          "MT-Bench": 63.46907689203363
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 0,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 48.705314662213055,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 4.3433819373200295,
+        "hit_1_5x": true,
+        "small_exception": false,
+        "raw": 213.85523574525007,
+        "goodput": 211.54578395534458,
+        "attained": 458,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b16-tight60-mt46-20261217-r35/result.json",
+        "sha256": "8d1d2da5e576a7f9de5b8127e56cbe786d8606032104bed6b815caff0bb06c5e",
+        "median_ms": {
+          "CNNDM": 57.72871842236782,
+          "HumanEval": 24.302540105964,
+          "GSM8K": 28.55259630996443,
+          "MT-Bench": 36.82117342032143
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 277,
+          "GSM8K": 46,
+          "MT-Bench": 42
+        },
+        "acceptance": 0.7188386830141893,
+        "gamma": 4
+      }
+    ]
+  },
+  {
+    "model": "qwen",
+    "batch": 8,
+    "native": [
+      {
+        "raw": 271.3948944208322,
+        "goodput": 271.3948944208322,
+        "attained": 463,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b8-tight60-mt46-20261217-r1/result.json",
+        "sha256": "c717076262018a9b8d3eded5bfd00ed1fa3566269c1e4f38a37e3fa738d99f7c",
+        "median_ms": {
+          "CNNDM": 28.779079777450534,
+          "HumanEval": 28.494315565694706,
+          "GSM8K": 28.366379998260527,
+          "MT-Bench": 28.58977898813464
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 271.67819861971753,
+        "goodput": 271.67819861971753,
+        "attained": 463,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b8-tight60-mt46-20261217-r2/result.json",
+        "sha256": "24545e528198ab1da205da8c4c9941045d1b72664b9911c2faa52cbae2f04c16",
+        "median_ms": {
+          "CNNDM": 28.69507108334801,
+          "HumanEval": 28.325093805506185,
+          "GSM8K": 28.27619362506084,
+          "MT-Bench": 28.283719990213285
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 268.5850936368769,
+        "goodput": 268.5850936368769,
+        "attained": 463,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/qwen/runs/official-v021-qwen-b8-tight60-mt46-20261217-r3/result.json",
+        "sha256": "424e1d1e87f0440fb490286a116761722288e72832ee9e18331ce31b3746d28a",
+        "median_ms": {
+          "CNNDM": 29.02697519857611,
+          "HumanEval": 28.63769392570248,
+          "GSM8K": 28.609822373255156,
+          "MT-Bench": 28.577190837495436
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 270.55272889247556,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 1.083109819270747,
+        "hit_1_5x": false,
+        "small_exception": true,
+        "raw": 293.0383172939366,
+        "goodput": 293.0383172939366,
+        "attained": 463,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/qwen/runs/candidate-on-qwen-b8-tight60-mt46-20261217-r35/result.json",
+        "sha256": "e717b20d586ec7a7a4b78a41f596afb927942e63eafc620ac3779c256e482c2d",
+        "median_ms": {
+          "CNNDM": 31.633841495931847,
+          "HumanEval": 25.12831654985348,
+          "GSM8K": 22.706773121171864,
+          "MT-Bench": 28.279904276132584
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": 0.5040160414441844,
+        "gamma": 4
+      }
+    ]
+  },
+  {
+    "model": "llama",
+    "batch": 8,
+    "native": [
+      {
+        "raw": 149.98142719225476,
+        "goodput": 32.71733076980072,
+        "attained": 101,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-tight60-mt46-20261217-r1/result.json",
+        "sha256": "4b689ad8a87ada321d963662b6fafdbd0a419d05279d537b27e8ff4ffb86662f",
+        "median_ms": {
+          "CNNDM": 52.27999481212464,
+          "HumanEval": 51.63053058913647,
+          "GSM8K": 51.69575223681022,
+          "MT-Bench": 51.69917128023371
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 5,
+          "MT-Bench": 3
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 149.40405192169237,
+        "goodput": 30.655259033608587,
+        "attained": 95,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-tight60-mt46-20261217-r2/result.json",
+        "sha256": "27fa33d8ee637297907b25ddaf2bd52ac2fe438cf9d767117b21f9c239f5e1b5",
+        "median_ms": {
+          "CNNDM": 52.39514939785295,
+          "HumanEval": 51.589203478215495,
+          "GSM8K": 51.530446781725914,
+          "MT-Bench": 51.64877002425783
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 1,
+          "MT-Bench": 1
+        },
+        "acceptance": null,
+        "gamma": null
+      },
+      {
+        "raw": 149.5246322910485,
+        "goodput": 30.357052776152397,
+        "attained": 94,
+        "path": "/root/SpecSLO/r35-publication-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/baseline/llama/runs/official-v021-llama-b8-tight60-mt46-20261217-r3/result.json",
+        "sha256": "f797ed4d7773de53ef511191db14b20669c7e66adb411b33ebec10e719508ce7",
+        "median_ms": {
+          "CNNDM": 52.356773976498516,
+          "HumanEval": 51.6614880416455,
+          "GSM8K": 51.56521946810244,
+          "MT-Bench": 51.66915624613466
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 0,
+          "GSM8K": 1,
+          "MT-Bench": 0
+        },
+        "acceptance": null,
+        "gamma": null
+      }
+    ],
+    "native_mean": 31.243214193187235,
+    "candidates": [
+      {
+        "profile": "r35",
+        "ratio": 4.019233409406625,
+        "hit_1_5x": true,
+        "small_exception": false,
+        "raw": 125.5737703025054,
+        "goodput": 125.5737703025054,
+        "attained": 463,
+        "path": "/root/SpecSLO/rope-verified-20261209/research/specslo-linear-650/reproduction/mix-sweep-20261207/results/llama/runs/candidate-off-llama-b8-tight60-mt46-20261217-r35/result.json",
+        "sha256": "cf4d1d74c87f5f24a795867e3ad19e52f7d53df35d15c22f8c99adbe93a196f1",
+        "median_ms": {
+          "CNNDM": 47.115096956986235,
+          "HumanEval": 21.130929709215707,
+          "GSM8K": 26.54576400436781,
+          "MT-Bench": 32.29829443171184
+        },
+        "passed": {
+          "CNNDM": 93,
+          "HumanEval": 278,
+          "GSM8K": 46,
+          "MT-Bench": 46
+        },
+        "acceptance": 0.718488436123348,
+        "gamma": 4
+      }
+    ]
+  }
+]

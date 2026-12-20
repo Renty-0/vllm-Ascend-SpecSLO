@@ -1,0 +1,32 @@
+{
+  "source": "../mix-sweep-20261207/manifests/mix-tight-60.jsonl",
+  "source_sha256": "11c3c03ab943244d86058b0b816383b54e26025eb1b0b78dc4859304996aa398",
+  "mt_source": "/data/shared_upload/SpecSLO/datasets/MT-Bench/question-b494d0c6b4e7.jsonl",
+  "mt_sha256": "119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7",
+  "seed": 20261217,
+  "mt_turn": 1,
+  "source_index": "MT-Bench question_id",
+  "sha256": "b1c37ffc36da940297f95bb9133f4917fdd833b5e5939ebf7b863f68af3b7388",
+  "classes": {
+    "loose": 93,
+    "tight": 278,
+    "normal": 92
+  },
+  "datasets": {
+    "CNNDM.jsonl": 93,
+    "HumanEval.jsonl": 278,
+    "GSM8K.jsonl": 46,
+    "MT-Bench.jsonl": 46
+  },
+  "mt_categories": {
+    "extraction": 6,
+    "writing": 6,
+    "humanities": 6,
+    "roleplay": 5,
+    "stem": 6,
+    "reasoning": 6,
+    "coding": 6,
+    "math": 5
+  },
+  "mt_share": 0.09935205183585313
+}
